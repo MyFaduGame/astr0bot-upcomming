@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Astr0Bot — आपकी जीवन यात्रा का साथी | Shree Gurukrupa Jyotish Karyalaya</title>
+  <meta name="description"
+    content="Astr0Bot by Shree Gurukrupa Jyotish Karyalaya. Classical Vedic Jyotish meets precision AI. Coming Soon 2027." />
+  <meta name="theme-color" content="#040407" />
+
+  <script>
+    // UNCOMMENT WHEN READY TO REDIRECT TO LIVE APP:
+    // window.location.replace("https://your-live-domain.com");
+  </script>
+
+  <!-- Fonts: Plus Jakarta Sans & Noto Serif Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #040407;
+      --glass-surface: rgba(255, 255, 255, 0.038);
+      --glass-surface-hover: rgba(255, 255, 255, 0.068);
+      --glass-elevated: rgba(14, 15, 24, 0.62);
+      --border-hairline: rgba(255, 255, 255, 0.14);
+      --border-specular: rgba(255, 255, 255, 0.24);
+      --solar-amber: #FBBF24;
+      --solar-gold-bright: #FDE68A;
+      --solar-deep: #D97706;
+      --celestial-indigo: #6366F1;
+      --celestial-violet: #818CF8;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-devanagari: 'Noto Serif Devanagari', serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      background-color: var(--bg-obsidian);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Deep Space Canvas */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Ambient Atmospheric Vignette & Nebula Glows */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.085) 0%, rgba(99, 102, 241, 0.045) 38%, transparent 70%),
+        radial-gradient(circle at 82% 72%, rgba(99, 102, 241, 0.07) 0%, transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(251, 191, 36, 0.045) 0%, transparent 48%);
+    }
+
+    /* Layout Container */
+    .page-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 1. Floating Liquid Glass Top Capsule */
+    .top-nav-wrapper {
+      position: sticky;
+      top: 18px;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding-top: 18px;
+      width: 100%;
+    }
+
+    .top-capsule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      max-width: 860px;
+      padding: 10px 16px 10px 18px;
+      border-radius: 999px;
+      background: rgba(12, 13, 20, 0.65);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--border-hairline);
+      box-shadow:
+        0 18px 44px -12px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .top-capsule:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .om-medallion {
+      position: relative;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.22), rgba(99, 102, 241, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow:
+        0 0 22px rgba(251, 191, 36, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .om-symbol {
+      font-family: var(--font-devanagari);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FBBF24 75%, #D97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.45));
+      transform: translateY(1px);
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .brand-name span {
+      color: var(--solar-amber);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.01em;
+    }
+
+    .status-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--solar-gold-bright);
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--solar-amber);
+      box-shadow: 0 0 10px var(--solar-amber);
+      animation: pulseBeacon 2.2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    }
+
+    @keyframes pulseBeacon {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.65);
+      }
+
+      50% {
+        opacity: 0.75;
+        transform: scale(1.15);
+        box-shadow: 0 0 0 6px rgba(251, 191, 36, 0);
+      }
+    }
+
+    /* 2. Hero Section & 45-Degree Orbital Navagraha Backdrop */
+    .hero-section {
+      position: relative;
+      padding: 72px 0 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .orbital-stage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 760px;
+      height: 760px;
+      transform: translate(-50%, -52%) rotate(-32deg);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.85;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .orbit-ring--1 {
+      width: 280px;
+      height: 280px;
+      border-color: rgba(251, 191, 36, 0.2);
+      box-shadow: 0 0 40px rgba(251, 191, 36, 0.06);
+      animation: orbitSpin 28s linear infinite;
+    }
+
+    .orbit-ring--2 {
+      width: 430px;
+      height: 430px;
+      border-color: rgba(129, 140, 248, 0.16);
+      border-style: dashed;
+      animation: orbitSpinReverse 46s linear infinite;
+    }
+
+    .orbit-ring--3 {
+      width: 590px;
+      height: 590px;
+      border-color: rgba(251, 191, 36, 0.11);
+      animation: orbitSpin 68s linear infinite;
+    }
+
+    .orbit-ring--4 {
+      width: 740px;
+      height: 740px;
+      border-color: rgba(99, 102, 241, 0.1);
+      animation: orbitSpinReverse 92s linear infinite;
+    }
+
+    /* Miniature Navagraha Planets */
+    .graha {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Surya (Sun) */
+    .graha-surya {
+      top: 0%;
+      left: 50%;
+      width: 11px;
+      height: 11px;
+      background: radial-gradient(circle, #FFFBEB 10%, #FBBF24 65%, #D97706 100%);
+      box-shadow: 0 0 18px 4px rgba(251, 191, 36, 0.75);
+    }
+
+    /* Budha (Mercury) */
+    .graha-budha {
+      bottom: 14%;
+      right: 14%;
+      width: 6px;
+      height: 6px;
+      background: #6EE7B7;
+      box-shadow: 0 0 12px 2px rgba(110, 231, 183, 0.65);
+    }
+
+    /* Chandra (Moon) */
+    .graha-chandra {
+      top: 22%;
+      left: 8%;
+      width: 8px;
+      height: 8px;
+      background: #F8FAFC;
+      box-shadow: 0 0 14px 3px rgba(248, 250, 252, 0.7);
+    }
+
+    /* Mangala (Mars) */
+    .graha-mangala {
+      bottom: 8%;
+      left: 34%;
+      width: 7px;
+      height: 7px;
+      background: #FB7185;
+      box-shadow: 0 0 12px 2px rgba(251, 113, 133, 0.65);
+    }
+
+    /* Shukra (Venus) */
+    .graha-shukra {
+      top: 50%;
+      right: 0%;
+      width: 9px;
+      height: 9px;
+      background: #FDE68A;
+      box-shadow: 0 0 15px 3px rgba(253, 230, 138, 0.7);
+    }
+
+    /* Brihaspati (Jupiter) */
+    .graha-guru {
+      top: 12%;
+      right: 18%;
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle, #FEF08A 15%, #F59E0B 85%);
+      box-shadow: 0 0 20px 4px rgba(245, 158, 11, 0.6);
+    }
+
+    /* Shani (Saturn with Ring) */
+    .graha-shani {
+      bottom: 18%;
+      left: 12%;
+      width: 10px;
+      height: 10px;
+      background: #A5B4FC;
+      box-shadow: 0 0 16px 3px rgba(129, 140, 248, 0.65);
+    }
+
+    .graha-shani::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 22px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(199, 210, 254, 0.75);
+      transform: translate(-50%, -50%) rotate(-24deg);
+    }
+
+    /* Rahu & Ketu Nodes */
+    .graha-rahu {
+      top: 50%;
+      left: 0%;
+      width: 7px;
+      height: 7px;
+      background: #818CF8;
+      box-shadow: 0 0 14px 3px rgba(99, 102, 241, 0.75);
+    }
+
+    .graha-ketu {
+      bottom: 2%;
+      right: 42%;
+      width: 6px;
+      height: 6px;
+      background: #C4B5FD;
+      box-shadow: 0 0 12px 2px rgba(196, 181, 253, 0.65);
+    }
+
+    @keyframes orbitSpin {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    @keyframes orbitSpinReverse {
+      from {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+
+      to {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--glass-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--solar-gold-bright);
+      margin-bottom: 26px;
+    }
+
+    .hero-eyebrow i {
+      width: 14px;
+      height: 14px;
+      color: var(--solar-amber);
+    }
+
+    .hero-title {
+      font-size: clamp(3.35rem, 8.5vw, 6.2rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 52%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.65));
+    }
+
+    .hero-title .zero-accent {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FBBF24 55%, #D97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-tagline-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .devanagari-tagline {
+      font-family: var(--font-devanagari);
+      font-size: clamp(1.35rem, 3.2vw, 2rem);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: linear-gradient(90deg, #FDE68A 0%, #FBBF24 50%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 32px rgba(251, 191, 36, 0.2);
+    }
+
+    .english-subtagline {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--celestial-violet);
+    }
+
+    .hero-description {
+      max-width: 650px;
+      font-size: clamp(1rem, 1.8vw, 1.14rem);
+      line-height: 1.68;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-bottom: 40px;
+    }
+
+    .hero-description strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Interactive Early-Access Capsule */
+    .waitlist-container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .waitlist-capsule {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--border-hairline);
+      box-shadow:
+        0 20px 50px -15px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .waitlist-capsule:focus-within {
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow:
+        0 20px 50px -12px rgba(0, 0, 0, 0.85),
+        0 0 0 4px rgba(251, 191, 36, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .waitlist-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      padding-left: 16px;
+      min-width: 0;
+    }
+
+    .waitlist-input-wrap i {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .waitlist-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .waitlist-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .waitlist-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #09090B;
+      background: linear-gradient(135deg, #FDE68A 0%, #FBBF24 55%, #F59E0B 100%);
+      box-shadow:
+        0 8px 24px -4px rgba(251, 191, 36, 0.48),
+        inset 0 1px 1px rgba(255, 255, 255, 0.7);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .waitlist-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 12px 30px -4px rgba(251, 191, 36, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      filter: brightness(1.04);
+    }
+
+    .waitlist-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .waitlist-feedback {
+      margin-top: 14px;
+      min-height: 24px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+
+    .vip-confirmed-card {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(99, 102, 241, 0.12));
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow:
+        0 16px 40px -12px rgba(251, 191, 36, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      animation: fadeScaleIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .vip-confirmed-card.is-visible {
+      display: flex;
+    }
+
+    .vip-confirmed-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--solar-gold-bright);
+      text-align: left;
+    }
+
+    .vip-sub-contact {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .vip-reset-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .vip-reset-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+    }
+
+    @keyframes fadeScaleIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* 3. "What's Coming" — 6 Futuristic Astrology Modules Grid */
+    .modules-section {
+      padding: 24px 0 92px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 48px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--solar-amber);
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .glass-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 26px;
+      border-radius: 24px;
+      background: var(--glass-surface);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid var(--border-hairline);
+      box-shadow:
+        0 20px 40px -20px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    /* Subtle interactive radial spotlight on hover */
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+          rgba(251, 191, 36, 0.1),
+          transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      background: var(--glass-surface-hover);
+      border-color: rgba(251, 191, 36, 0.34);
+      box-shadow:
+        0 28px 54px -20px rgba(0, 0, 0, 0.85),
+        0 0 32px -12px rgba(251, 191, 36, 0.18),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), rgba(99, 102, 241, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: var(--solar-amber);
+    }
+
+    .icon-badge i {
+      width: 22px;
+      height: 22px;
+      stroke-width: 1.85;
+    }
+
+    .module-index {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 0.91rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* 4. Clean Minimalist Footer */
+    .site-footer {
+      margin-top: auto;
+      padding: 32px 0 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .footer-om {
+      font-family: var(--font-devanagari);
+      font-size: 1.15rem;
+      color: var(--solar-amber);
+    }
+
+    .footer-divider {
+      color: var(--text-muted);
+    }
+
+    .footer-lineage {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--solar-gold-bright);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-hairline);
+      transition: all 0.2s ease;
+    }
+
+    .footer-contact:hover {
+      background: rgba(251, 191, 36, 0.1);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .footer-contact i {
+      width: 14px;
+      height: 14px;
+      color: var(--solar-amber);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Breakpoints (Tablet & 390px Mobile) */
+    @media (max-width: 1024px) {
+      .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .top-nav-wrapper {
+        top: 12px;
+        padding-top: 12px;
+      }
+
+      .top-capsule {
+        padding: 9px 12px;
+        gap: 10px;
+      }
+
+      .om-medallion {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-name {
+        font-size: 0.92rem;
+      }
+
+      .brand-sub {
+        font-size: 0.65rem;
+        max-width: 165px;
+      }
+
+      .status-pill {
+        padding: 5px 10px;
+        font-size: 0.6rem;
+        gap: 6px;
+        letter-spacing: 0.05em;
+      }
+
+      .hero-section {
+        padding: 52px 0 60px;
+      }
+
+      .orbital-stage {
+        width: 480px;
+        height: 480px;
+        transform: translate(-50%, -50%) rotate(-32deg);
+      }
+
+      .orbit-ring--1 {
+        width: 190px;
+        height: 190px;
+      }
+
+      .orbit-ring--2 {
+        width: 285px;
+        height: 285px;
+      }
+
+      .orbit-ring--3 {
+        width: 380px;
+        height: 380px;
+      }
+
+      .orbit-ring--4 {
+        width: 470px;
+        height: 470px;
+      }
+
+      .waitlist-capsule {
+        flex-direction: column;
+        border-radius: 22px;
+        padding: 8px;
+        gap: 8px;
+      }
+
+      .waitlist-input-wrap {
+        width: 100%;
+        padding: 10px 12px;
+      }
+
+      .waitlist-btn {
+        width: 100%;
+        padding: 13px 18px;
+        border-radius: 15px;
+      }
+
+      .vip-confirmed-card {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 20px;
+        padding: 16px;
+      }
+
+      .modules-section {
+        padding: 16px 0 64px;
+      }
+
+      .modules-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .glass-card {
+        padding: 24px 22px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .footer-right {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Deep-Space Twinkling Galaxy & Nebula Canvas -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- 1. Floating Liquid Glass Top Capsule -->
+    <header class="top-nav-wrapper">
+      <nav class="top-capsule" aria-label="Astr0Bot Header">
+        <div class="brand-lockup">
+          <div class="om-medallion" aria-hidden="true">
+            <span class="om-symbol">ॐ</span>
+          </div>
+          <div class="brand-text-group">
+            <div class="brand-name">Astr<span>0</span>Bot</div>
+            <div class="brand-sub">A product of Shree Gurukrupa Jyotish Karyalaya</div>
+          </div>
+        </div>
+
+        <div class="status-pill" role="status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>LAUNCHING SOON · 2027</span>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 2. Hero Section with Animated Orbital Ring Visual -->
+      <section class="hero-section">
+        <!-- 45-degree Inclined Navagraha Orbital Rings -->
+        <div class="orbital-stage" aria-hidden="true">
+          <div class="orbit-ring orbit-ring--1">
+            <span class="graha graha-surya" title="Surya"></span>
+            <span class="graha graha-budha" title="Budha"></span>
+          </div>
+          <div class="orbit-ring orbit-ring--2">
+            <span class="graha graha-chandra" title="Chandra"></span>
+            <span class="graha graha-shukra" title="Shukra"></span>
+            <span class="graha graha-mangala" title="Mangala"></span>
+          </div>
+          <div class="orbit-ring orbit-ring--3">
+            <span class="graha graha-guru" title="Brihaspati"></span>
+            <span class="graha graha-rahu" title="Rahu"></span>
+          </div>
+          <div class="orbit-ring orbit-ring--4">
+            <span class="graha graha-shani" title="Shani"></span>
+            <span class="graha graha-ketu" title="Ketu"></span>
+          </div>
+        </div>
+
+        <div class="hero-eyebrow">
+          <i data-lucide="sparkles"></i>
+          <span>Classical Vedic Jyotish &times; Precision AI</span>
+        </div>
+
+        <h1 class="hero-title">Astr<span class="zero-accent">0</span>Bot</h1>
+
+        <div class="hero-tagline-wrapper">
+          <p class="devanagari-tagline" lang="hi">आपकी जीवन यात्रा का साथी</p>
+          <span class="english-subtagline">Your Cosmic Path, Illuminated</span>
+        </div>
+
+        <p class="hero-description">
+          <strong>Shree Gurukrupa Jyotish Karyalaya</strong> unites centuries-old Parashari &amp; Siddhantic Vedic
+          wisdom with real-time AI intelligence—delivering authentic Acharya consultations, hyper-accurate Panchang, and
+          deeply personalized Kundli guidance in one serene space.
+        </p>
+
+        <!-- Interactive Early-Access / Notify Me Capsule -->
+        <div class="waitlist-container">
+          <form id="waitlist-form" class="waitlist-capsule" novalidate>
+            <div class="waitlist-input-wrap">
+              <i data-lucide="bell-ring"></i>
+              <input type="text" id="waitlist-input" class="waitlist-input"
+                placeholder="Enter your email or WhatsApp for early access"
+                aria-label="Enter your email or WhatsApp for early access" autocomplete="email" required />
+            </div>
+            <button type="submit" class="waitlist-btn">
+              <span>Notify Me at Launch</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </button>
+          </form>
+
+          <div id="vip-confirmed" class="vip-confirmed-card" role="status" aria-live="polite">
+            <div class="vip-confirmed-text">
+              <div>
+                You're on the VIP cosmic waitlist ✨
+                <span id="vip-saved-contact" class="vip-sub-contact"></span>
+              </div>
+            </div>
+            <button type="button" id="vip-reset" class="vip-reset-btn">Update</button>
+          </div>
+
+          <p id="waitlist-feedback" class="waitlist-feedback">
+            Priority beta invites &amp; complimentary launch Janam Kundli analysis for early members.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. "What's Coming" — 6 Futuristic Astrology Modules Grid -->
+      <section class="modules-section" aria-labelledby="modules-title">
+        <div class="section-header">
+          <span class="section-kicker">What’s Coming</span>
+          <h2 id="modules-title" class="section-heading">Six Pillars of Cosmic Clarity</h2>
+          <p class="section-sub">
+            Engineered with mathematical astronomical precision and anchored in authentic Guru-Shishya Vedic lineage.
+          </p>
+        </div>
+
+        <div class="modules-grid">
+          <!-- Module 1 -->
+          <article class="glass-card">
+            <div class="card-top-row">
+              <div class="icon-badge">
+                <i data-lucide="video"></i>
+              </div>
+              <span class="module-index">01</span>
+            </div>
+            <h3 class="card-title">Talk to Panditji (1-on-1 Live Acharya Consultation)</h3>
+            <p class="card-desc">
+              Direct audio/video sessions with verified Vedic Acharyas of Shree Gurukrupa Jyotish Karyalaya for Janam
+              Kundli &amp; life guidance.
+            </p>
+          </article>
+
+          <!-- Module 2 -->
+          <article class="glass-card">
+            <div class="card-top-row">
+              <div class="icon-badge">
+                <i data-lucide="cpu"></i>
+              </div>
+              <span class="module-index">02</span>
+            </div>
+            <h3 class="card-title">Acharya AI (24/7 Vedic AI Companion)</h3>
+            <p class="card-desc">
+              Instant, personalized astrological clarity, Kundli Q&amp;A, and planetary transit insights powered by
+              classical Jyotish rules.
+            </p>
+          </article>
+
+          <!-- Module 3 -->
+          <article class="glass-card">
+            <div class="card-top-row">
+              <div class="icon-badge">
+                <i data-lucide="sun-moon"></i>
+              </div>
+              <span class="module-index">03</span>
+            </div>
+            <h3 class="card-title">Live Daily Panchang &amp; Choghadiya</h3>
+            <p class="card-desc">
+              City-accurate Tithi, Nakshatra, Yoga, Karana, Rahu Kaal, and Abhijit Muhurat with North, South &amp;
+              Gregorian calendar views.
+            </p>
+          </article>
+
+          <!-- Module 4 -->
+          <article class="glass-card">
+            <div class="card-top-row">
+              <div class="icon-badge">
+                <i data-lucide="compass"></i>
+              </div>
+              <span class="module-index">04</span>
+            </div>
+            <h3 class="card-title">AI Shubh Muhurat Finder</h3>
+            <p class="card-desc">
+              Precision auspicious timing recommendations for marriage, business launches, property, and sacred
+              milestones.
+            </p>
+          </article>
+
+          <!-- Module 5 -->
+          <article class="glass-card">
+            <div class="card-top-row">
+              <div class="icon-badge">
+                <i data-lucide="flame"></i>
+              </div>
+              <span class="module-index">05</span>
+            </div>
+            <h3 class="card-title">Vedic Pooja &amp; Kundli Matchmaking</h3>
+            <p class="card-desc">
+              Authentic online Sankalp Pooja bookings, Graha Shanti rituals, and deep Ashtakoota compatibility analysis.
+            </p>
+          </article>
+
+          <!-- Module 6 -->
+          <article class="glass-card">
+            <div class="card-top-row">
+              <div class="icon-badge">
+                <i data-lucide="gem"></i>
+              </div>
+              <span class="module-index">06</span>
+            </div>
+            <h3 class="card-title">Energized Astr0Bot Store &amp; Jyotish Wisdom</h3>
+            <p class="card-desc">
+              Lab-certified gemstones, energized Rudraksha, Siddha Yantras, and classical articles by our Acharya desk.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. Clean Minimalist Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-om" aria-hidden="true">ॐ</span>
+          <span>Astr0Bot</span>
+          <span class="footer-divider">&middot;</span>
+          <span class="footer-lineage">A product of Shree Gurukrupa Jyotish Karyalaya</span>
+        </div>
+
+        <div class="footer-right">
+          <a href="mailto:namaste@astr0bot.com?subject=Astr0Bot%20Early%20Access%20%26%20Inquiry"
+            class="footer-contact">
+            <i data-lucide="mail"></i>
+            <span>namaste@astr0bot.com</span>
+          </a>
+          <p class="footer-copy">
+            &copy; 2026 Astr0Bot &middot; Shree Gurukrupa Jyotish Karyalaya. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+    // ---------------------------------------------------------
+    // 1. Multi-Depth Twinkling Galaxy & Nebula Starfield Canvas
+    // ---------------------------------------------------------
+    (function initCosmosCanvas() {
+      const canvas = document.getElementById('cosmos-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let stars = [];
+      let shootingStars = [];
+
+      const STAR_LAYERS = [
+        {countFactor: 0.00011, sizeMin: 0.45, sizeMax: 0.95, speed: 0.015, alphaMax: 0.45},
+        {countFactor: 0.00006, sizeMin: 0.95, sizeMax: 1.55, speed: 0.032, alphaMax: 0.72},
+        {countFactor: 0.000022, sizeMin: 1.5, sizeMax: 2.3, speed: 0.055, alphaMax: 0.95}
+      ];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildStars();
+      }
+
+      function buildStars() {
+        stars = [];
+        const area = width * height;
+        STAR_LAYERS.forEach((layer, layerIdx) => {
+          const count = Math.max(18, Math.floor(area * layer.countFactor));
+          for (let i = 0; i < count; i++) {
+            const isWarm = Math.random() < 0.24;
+            const isIndigo = !isWarm && Math.random() < 0.22;
+            stars.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: layer.sizeMin + Math.random() * (layer.sizeMax - layer.sizeMin),
+              speed: layer.speed * (0.7 + Math.random() * 0.6),
+              baseAlpha: 0.2 + Math.random() * (layer.alphaMax - 0.2),
+              twinklePhase: Math.random() * Math.PI * 2,
+              twinkleSpeed: 0.008 + Math.random() * 0.02,
+              color: isWarm ? '253, 230, 138' : isIndigo ? '165, 180, 252' : '248, 250, 252',
+              glow: layerIdx === 2
+            });
+          }
+        });
+      }
+
+      function spawnShootingStar() {
+        if (shootingStars.length > 1 || Math.random() > 0.0045) return;
+        shootingStars.push({
+          x: Math.random() * width * 0.85,
+          y: Math.random() * height * 0.35,
+          len: 90 + Math.random() * 90,
+          vx: 7 + Math.random() * 5,
+          vy: 3.5 + Math.random() * 2.5,
+          life: 0,
+          maxLife: 42
+        });
+      }
+
+      function drawNebulaBackdrop(time) {
+        const pulse = Math.sin(time * 0.0005) * 0.015;
+
+        // Subtle Solar-Amber Upper Nebula
+        const g1 = ctx.createRadialGradient(
+          width * 0.5, height * 0.22, 10,
+          width * 0.5, height * 0.22, Math.max(width, height) * 0.52
+        );
+        g1.addColorStop(0, `rgba(251, 191, 36, ${0.065 + pulse})`);
+        g1.addColorStop(0.45, 'rgba(99, 102, 241, 0.025)');
+        g1.addColorStop(1, 'rgba(4, 4, 7, 0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      function render(time) {
+        ctx.clearRect(0, 0, width, height);
+        drawNebulaBackdrop(time);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.y -= s.speed;
+          if (s.y < -4) {
+            s.y = height + 4;
+            s.x = Math.random() * width;
+          }
+
+          s.twinklePhase += s.twinkleSpeed;
+          const twinkle = 0.65 + 0.35 * Math.sin(s.twinklePhase);
+          const alpha = Math.min(1, s.baseAlpha * twinkle);
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(3)})`;
+          ctx.fill();
+
+          if (s.glow) {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * 2.8, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${s.color}, ${(alpha * 0.16).toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+
+        spawnShootingStar();
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life++;
+
+          const progress = st.life / st.maxLife;
+          const alpha = Math.sin(progress * Math.PI) * 0.65;
+
+          const grad = ctx.createLinearGradient(
+            st.x, st.y,
+            st.x - st.vx * (st.len / 8), st.y - st.vy * (st.len / 8)
+          );
+          grad.addColorStop(0, `rgba(253, 230, 138, ${alpha})`);
+          grad.addColorStop(1, 'rgba(253, 230, 138, 0)');
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * (st.len / 8), st.y - st.vy * (st.len / 8));
+          ctx.stroke();
+
+          if (st.life >= st.maxLife) {
+            shootingStars.splice(i, 1);
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      window.addEventListener('resize', resize, {passive: true});
+      resize();
+      requestAnimationFrame(render);
+    })();
+
+    // ---------------------------------------------------------
+    // 2. Interactive Liquid Glass Spotlight Tracking on Cards
+    // ---------------------------------------------------------
+    document.querySelectorAll('.glass-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 3. Static VIP Waitlist Persistence via localStorage
+    // ---------------------------------------------------------
+    (function initWaitlist() {
+      const STORAGE_KEY = 'astr0bot_vip_waitlist_v1';
+      const form = document.getElementById('waitlist-form');
+      const input = document.getElementById('waitlist-input');
+      const confirmedCard = document.getElementById('vip-confirmed');
+      const savedContactEl = document.getElementById('vip-saved-contact');
+      const resetBtn = document.getElementById('vip-reset');
+      const feedbackEl = document.getElementById('waitlist-feedback');
+
+      function isValidContact(val) {
+        const trimmed = val.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const phoneDigits = trimmed.replace(/[\s\-()+]/g, '');
+        const phoneRegex = /^\d{7,15}$/;
+        return emailRegex.test(trimmed) || phoneRegex.test(phoneDigits);
+      }
+
+      function showConfirmedState(contact) {
+        form.style.display = 'none';
+        savedContactEl.textContent = `Registered: ${contact}`;
+        confirmedCard.classList.add('is-visible');
+        feedbackEl.textContent = 'We will notify you the moment Astr0Bot opens its celestial doors.';
+        feedbackEl.style.color = '#94A3B8';
+      }
+
+      function showFormState() {
+        confirmedCard.classList.remove('is-visible');
+        form.style.display = 'flex';
+        input.focus();
+      }
+
+      // Check existing registration on load
+      try {
+        const existing = localStorage.getItem(STORAGE_KEY);
+        if (existing) {
+          const parsed = JSON.parse(existing);
+          if (parsed && parsed.contact) {
+            showConfirmedState(parsed.contact);
+          }
+        }
+      } catch (_) { }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = input.value.trim();
+
+        if (!isValidContact(value)) {
+          feedbackEl.textContent = 'Please enter a valid email address or WhatsApp number.';
+          feedbackEl.style.color = '#FBBF24';
+          input.focus();
+          return;
+        }
+
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              contact: value,
+              joinedAt: new Date().toISOString()
+            })
+          );
+        } catch (_) { }
+
+        showConfirmedState(value);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        try {
+          const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          if (existing.contact) input.value = existing.contact;
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) { }
+        showFormState();
+      });
+    })();
+  </script>
+</body>
+
+</html>
