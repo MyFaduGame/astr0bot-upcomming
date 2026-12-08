@@ -1,1502 +1,2133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Astr0Bot — आपकी जीवन यात्रा का साथी | Shree Gurukrupa Jyotish Karyalaya</title>
-  <meta name="description"
-    content="Astr0Bot by Shree Gurukrupa Jyotish Karyalaya. Classical Vedic Jyotish meets precision AI. Coming Soon 2027." />
-  <meta name="theme-color" content="#040407" />
-
-  <script>
-    // UNCOMMENT WHEN READY TO REDIRECT TO LIVE APP:
-    // window.location.replace("https://your-live-domain.com");
-  </script>
-
-  <!-- Fonts: Plus Jakarta Sans & Noto Serif Devanagari -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
-    rel="stylesheet" />
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <style>
-    :root {
-      --bg-obsidian: #040407;
-      --glass-surface: rgba(255, 255, 255, 0.038);
-      --glass-surface-hover: rgba(255, 255, 255, 0.068);
-      --glass-elevated: rgba(14, 15, 24, 0.62);
-      --border-hairline: rgba(255, 255, 255, 0.14);
-      --border-specular: rgba(255, 255, 255, 0.24);
-      --solar-amber: #FBBF24;
-      --solar-gold-bright: #FDE68A;
-      --solar-deep: #D97706;
-      --celestial-indigo: #6366F1;
-      --celestial-violet: #818CF8;
-      --text-primary: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-devanagari: 'Noto Serif Devanagari', serif;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-obsidian);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-
-    body {
-      position: relative;
-      min-height: 100vh;
-      background-color: var(--bg-obsidian);
-      overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Deep Space Canvas */
-    #cosmos-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Ambient Atmospheric Vignette & Nebula Glows */
-    .ambient-glow {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.085) 0%, rgba(99, 102, 241, 0.045) 38%, transparent 70%),
-        radial-gradient(circle at 82% 72%, rgba(99, 102, 241, 0.07) 0%, transparent 52%),
-        radial-gradient(circle at 18% 82%, rgba(251, 191, 36, 0.045) 0%, transparent 48%);
-    }
-
-    /* Layout Container */
-    .page-shell {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* 1. Floating Liquid Glass Top Capsule */
-    .top-nav-wrapper {
-      position: sticky;
-      top: 18px;
-      z-index: 50;
-      display: flex;
-      justify-content: center;
-      padding-top: 18px;
-      width: 100%;
-    }
-
-    .top-capsule {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      width: 100%;
-      max-width: 860px;
-      padding: 10px 16px 10px 18px;
-      border-radius: 999px;
-      background: rgba(12, 13, 20, 0.65);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid var(--border-hairline);
-      box-shadow:
-        0 18px 44px -12px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .top-capsule:hover {
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .om-medallion {
-      position: relative;
-      flex-shrink: 0;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, rgba(251, 191, 36, 0.22), rgba(99, 102, 241, 0.14));
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      box-shadow:
-        0 0 22px rgba(251, 191, 36, 0.28),
-        inset 0 1px 1px rgba(255, 255, 255, 0.35);
-    }
-
-    .om-symbol {
-      font-family: var(--font-devanagari);
-      font-size: 1.25rem;
-      font-weight: 700;
-      line-height: 1;
-      background: linear-gradient(180deg, #FFFBEB 0%, #FBBF24 75%, #D97706 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.45));
-      transform: translateY(1px);
-    }
-
-    .brand-text-group {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .brand-name {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      line-height: 1.15;
-    }
-
-    .brand-name span {
-      color: var(--solar-amber);
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      letter-spacing: 0.01em;
-    }
-
-    .status-pill {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.28);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--solar-gold-bright);
-      text-transform: uppercase;
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--solar-amber);
-      box-shadow: 0 0 10px var(--solar-amber);
-      animation: pulseBeacon 2.2s infinite cubic-bezier(0.4, 0, 0.6, 1);
-    }
-
-    @keyframes pulseBeacon {
-
-      0%,
-      100% {
-        opacity: 1;
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.65);
-      }
-
-      50% {
-        opacity: 0.75;
-        transform: scale(1.15);
-        box-shadow: 0 0 0 6px rgba(251, 191, 36, 0);
-      }
-    }
-
-    /* 2. Hero Section & 45-Degree Orbital Navagraha Backdrop */
-    .hero-section {
-      position: relative;
-      padding: 72px 0 84px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .orbital-stage {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 760px;
-      height: 760px;
-      transform: translate(-50%, -52%) rotate(-32deg);
-      pointer-events: none;
-      z-index: -1;
-      opacity: 0.85;
-    }
-
-    .orbit-ring {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .orbit-ring--1 {
-      width: 280px;
-      height: 280px;
-      border-color: rgba(251, 191, 36, 0.2);
-      box-shadow: 0 0 40px rgba(251, 191, 36, 0.06);
-      animation: orbitSpin 28s linear infinite;
-    }
-
-    .orbit-ring--2 {
-      width: 430px;
-      height: 430px;
-      border-color: rgba(129, 140, 248, 0.16);
-      border-style: dashed;
-      animation: orbitSpinReverse 46s linear infinite;
-    }
-
-    .orbit-ring--3 {
-      width: 590px;
-      height: 590px;
-      border-color: rgba(251, 191, 36, 0.11);
-      animation: orbitSpin 68s linear infinite;
-    }
-
-    .orbit-ring--4 {
-      width: 740px;
-      height: 740px;
-      border-color: rgba(99, 102, 241, 0.1);
-      animation: orbitSpinReverse 92s linear infinite;
-    }
-
-    /* Miniature Navagraha Planets */
-    .graha {
-      position: absolute;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    /* Surya (Sun) */
-    .graha-surya {
-      top: 0%;
-      left: 50%;
-      width: 11px;
-      height: 11px;
-      background: radial-gradient(circle, #FFFBEB 10%, #FBBF24 65%, #D97706 100%);
-      box-shadow: 0 0 18px 4px rgba(251, 191, 36, 0.75);
-    }
-
-    /* Budha (Mercury) */
-    .graha-budha {
-      bottom: 14%;
-      right: 14%;
-      width: 6px;
-      height: 6px;
-      background: #6EE7B7;
-      box-shadow: 0 0 12px 2px rgba(110, 231, 183, 0.65);
-    }
-
-    /* Chandra (Moon) */
-    .graha-chandra {
-      top: 22%;
-      left: 8%;
-      width: 8px;
-      height: 8px;
-      background: #F8FAFC;
-      box-shadow: 0 0 14px 3px rgba(248, 250, 252, 0.7);
-    }
-
-    /* Mangala (Mars) */
-    .graha-mangala {
-      bottom: 8%;
-      left: 34%;
-      width: 7px;
-      height: 7px;
-      background: #FB7185;
-      box-shadow: 0 0 12px 2px rgba(251, 113, 133, 0.65);
-    }
-
-    /* Shukra (Venus) */
-    .graha-shukra {
-      top: 50%;
-      right: 0%;
-      width: 9px;
-      height: 9px;
-      background: #FDE68A;
-      box-shadow: 0 0 15px 3px rgba(253, 230, 138, 0.7);
-    }
-
-    /* Brihaspati (Jupiter) */
-    .graha-guru {
-      top: 12%;
-      right: 18%;
-      width: 12px;
-      height: 12px;
-      background: radial-gradient(circle, #FEF08A 15%, #F59E0B 85%);
-      box-shadow: 0 0 20px 4px rgba(245, 158, 11, 0.6);
-    }
-
-    /* Shani (Saturn with Ring) */
-    .graha-shani {
-      bottom: 18%;
-      left: 12%;
-      width: 10px;
-      height: 10px;
-      background: #A5B4FC;
-      box-shadow: 0 0 16px 3px rgba(129, 140, 248, 0.65);
-    }
-
-    .graha-shani::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 22px;
-      height: 6px;
-      border-radius: 50%;
-      border: 1.2px solid rgba(199, 210, 254, 0.75);
-      transform: translate(-50%, -50%) rotate(-24deg);
-    }
-
-    /* Rahu & Ketu Nodes */
-    .graha-rahu {
-      top: 50%;
-      left: 0%;
-      width: 7px;
-      height: 7px;
-      background: #818CF8;
-      box-shadow: 0 0 14px 3px rgba(99, 102, 241, 0.75);
-    }
-
-    .graha-ketu {
-      bottom: 2%;
-      right: 42%;
-      width: 6px;
-      height: 6px;
-      background: #C4B5FD;
-      box-shadow: 0 0 12px 2px rgba(196, 181, 253, 0.65);
-    }
-
-    @keyframes orbitSpin {
-      from {
-        transform: translate(-50%, -50%) rotate(0deg);
-      }
-
-      to {
-        transform: translate(-50%, -50%) rotate(360deg);
-      }
-    }
-
-    @keyframes orbitSpinReverse {
-      from {
-        transform: translate(-50%, -50%) rotate(360deg);
-      }
-
-      to {
-        transform: translate(-50%, -50%) rotate(0deg);
-      }
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: var(--glass-surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-hairline);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--solar-gold-bright);
-      margin-bottom: 26px;
-    }
-
-    .hero-eyebrow i {
-      width: 14px;
-      height: 14px;
-      color: var(--solar-amber);
-    }
-
-    .hero-title {
-      font-size: clamp(3.35rem, 8.5vw, 6.2rem);
-      font-weight: 800;
-      letter-spacing: -0.045em;
-      line-height: 0.98;
-      margin-bottom: 18px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 52%, #94A3B8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.65));
-    }
-
-    .hero-title .zero-accent {
-      background: linear-gradient(135deg, #FFFBEB 0%, #FBBF24 55%, #D97706 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-tagline-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 24px;
-    }
-
-    .devanagari-tagline {
-      font-family: var(--font-devanagari);
-      font-size: clamp(1.35rem, 3.2vw, 2rem);
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      background: linear-gradient(90deg, #FDE68A 0%, #FBBF24 50%, #F59E0B 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 32px rgba(251, 191, 36, 0.2);
-    }
-
-    .english-subtagline {
-      font-size: 0.95rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--celestial-violet);
-    }
-
-    .hero-description {
-      max-width: 650px;
-      font-size: clamp(1rem, 1.8vw, 1.14rem);
-      line-height: 1.68;
-      color: var(--text-secondary);
-      font-weight: 400;
-      margin-bottom: 40px;
-    }
-
-    .hero-description strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* Interactive Early-Access Capsule */
-    .waitlist-container {
-      width: 100%;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    .waitlist-capsule {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.045);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid var(--border-hairline);
-      box-shadow:
-        0 20px 50px -15px rgba(0, 0, 0, 0.8),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .waitlist-capsule:focus-within {
-      border-color: rgba(251, 191, 36, 0.55);
-      box-shadow:
-        0 20px 50px -12px rgba(0, 0, 0, 0.85),
-        0 0 0 4px rgba(251, 191, 36, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
-
-    .waitlist-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      padding-left: 16px;
-      min-width: 0;
-    }
-
-    .waitlist-input-wrap i {
-      width: 18px;
-      height: 18px;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .waitlist-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 0.94rem;
-      font-weight: 500;
-    }
-
-    .waitlist-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .waitlist-btn {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: #09090B;
-      background: linear-gradient(135deg, #FDE68A 0%, #FBBF24 55%, #F59E0B 100%);
-      box-shadow:
-        0 8px 24px -4px rgba(251, 191, 36, 0.48),
-        inset 0 1px 1px rgba(255, 255, 255, 0.7);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
-    }
-
-    .waitlist-btn:hover {
-      transform: translateY(-1px);
-      box-shadow:
-        0 12px 30px -4px rgba(251, 191, 36, 0.65),
-        inset 0 1px 1px rgba(255, 255, 255, 0.85);
-      filter: brightness(1.04);
-    }
-
-    .waitlist-btn:active {
-      transform: translateY(0) scale(0.98);
-    }
-
-    .waitlist-feedback {
-      margin-top: 14px;
-      min-height: 24px;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      transition: all 0.3s ease;
-    }
-
-    .vip-confirmed-card {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 20px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(99, 102, 241, 0.12));
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      box-shadow:
-        0 16px 40px -12px rgba(251, 191, 36, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      animation: fadeScaleIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .vip-confirmed-card.is-visible {
-      display: flex;
-    }
-
-    .vip-confirmed-text {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--solar-gold-bright);
-      text-align: left;
-    }
-
-    .vip-sub-contact {
-      font-size: 0.78rem;
-      font-weight: 400;
-      color: var(--text-secondary);
-      display: block;
-    }
-
-    .vip-reset-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.2s ease;
-    }
-
-    .vip-reset-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--text-primary);
-    }
-
-    @keyframes fadeScaleIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px) scale(0.98);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* 3. "What's Coming" — 6 Futuristic Astrology Modules Grid */
-    .modules-section {
-      padding: 24px 0 92px;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 48px;
-    }
-
-    .section-kicker {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--solar-amber);
-      margin-bottom: 10px;
-    }
-
-    .section-heading {
-      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .section-sub {
-      font-size: 0.98rem;
-      line-height: 1.6;
-      color: var(--text-secondary);
-    }
-
-    .modules-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .glass-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      padding: 28px 26px;
-      border-radius: 24px;
-      background: var(--glass-surface);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
-      border: 1px solid var(--border-hairline);
-      box-shadow:
-        0 20px 40px -20px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-      transition:
-        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.35s ease,
-        border-color 0.35s ease,
-        box-shadow 0.35s ease;
-    }
-
-    /* Subtle interactive radial spotlight on hover */
-    .glass-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
-          rgba(251, 191, 36, 0.1),
-          transparent 60%);
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-
-    .glass-card:hover {
-      transform: translateY(-4px);
-      background: var(--glass-surface-hover);
-      border-color: rgba(251, 191, 36, 0.34);
-      box-shadow:
-        0 28px 54px -20px rgba(0, 0, 0, 0.85),
-        0 0 32px -12px rgba(251, 191, 36, 0.18),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
-    }
-
-    .glass-card:hover::before {
-      opacity: 1;
-    }
-
-    .card-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-    }
-
-    .icon-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), rgba(99, 102, 241, 0.12));
-      border: 1px solid rgba(251, 191, 36, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      color: var(--solar-amber);
-    }
-
-    .icon-badge i {
-      width: 22px;
-      height: 22px;
-      stroke-width: 1.85;
-    }
-
-    .module-index {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .card-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-      color: var(--text-primary);
-      margin-bottom: 10px;
-    }
-
-    .card-desc {
-      font-size: 0.91rem;
-      line-height: 1.62;
-      color: var(--text-secondary);
-      font-weight: 400;
-    }
-
-    /* 4. Clean Minimalist Footer */
-    .site-footer {
-      margin-top: auto;
-      padding: 32px 0 40px;
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .footer-om {
-      font-family: var(--font-devanagari);
-      font-size: 1.15rem;
-      color: var(--solar-amber);
-    }
-
-    .footer-divider {
-      color: var(--text-muted);
-    }
-
-    .footer-lineage {
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .footer-contact {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--solar-gold-bright);
-      text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border-hairline);
-      transition: all 0.2s ease;
-    }
-
-    .footer-contact:hover {
-      background: rgba(251, 191, 36, 0.1);
-      border-color: rgba(251, 191, 36, 0.35);
-    }
-
-    .footer-contact i {
-      width: 14px;
-      height: 14px;
-      color: var(--solar-amber);
-    }
-
-    .footer-copy {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Responsive Breakpoints (Tablet & 390px Mobile) */
-    @media (max-width: 1024px) {
-      .modules-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 680px) {
-      .top-nav-wrapper {
-        top: 12px;
-        padding-top: 12px;
-      }
-
-      .top-capsule {
-        padding: 9px 12px;
-        gap: 10px;
-      }
-
-      .om-medallion {
-        width: 34px;
-        height: 34px;
-      }
-
-      .brand-name {
-        font-size: 0.92rem;
-      }
-
-      .brand-sub {
-        font-size: 0.65rem;
-        max-width: 165px;
-      }
-
-      .status-pill {
-        padding: 5px 10px;
-        font-size: 0.6rem;
-        gap: 6px;
-        letter-spacing: 0.05em;
-      }
-
-      .hero-section {
-        padding: 52px 0 60px;
-      }
-
-      .orbital-stage {
-        width: 480px;
-        height: 480px;
-        transform: translate(-50%, -50%) rotate(-32deg);
-      }
-
-      .orbit-ring--1 {
-        width: 190px;
-        height: 190px;
-      }
-
-      .orbit-ring--2 {
-        width: 285px;
-        height: 285px;
-      }
-
-      .orbit-ring--3 {
-        width: 380px;
-        height: 380px;
-      }
-
-      .orbit-ring--4 {
-        width: 470px;
-        height: 470px;
-      }
-
-      .waitlist-capsule {
-        flex-direction: column;
-        border-radius: 22px;
-        padding: 8px;
-        gap: 8px;
-      }
-
-      .waitlist-input-wrap {
-        width: 100%;
-        padding: 10px 12px;
-      }
-
-      .waitlist-btn {
-        width: 100%;
-        padding: 13px 18px;
-        border-radius: 15px;
-      }
-
-      .vip-confirmed-card {
-        flex-direction: column;
-        align-items: flex-start;
-        border-radius: 20px;
-        padding: 16px;
-      }
-
-      .modules-section {
-        padding: 16px 0 64px;
-      }
-
-      .modules-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-
-      .glass-card {
-        padding: 24px 22px;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-
-      .footer-right {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>astr0bot — Modern Hindu Astrology & Spiritual Companion</title>
+    <meta name="description"
+        content="astr0bot bridges ancient Vedic wisdom with modern accessibility. Free AI Kundli, Palmistry, Muhurat, Panchang, and direct Panditji consultations with zero per-minute fees." />
+
+    <!-- Google Fonts: Lora & Playfair Display (Editorial Serif) + Plus Jakarta Sans (Clean Modern UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#FAF7F2',
+                        cream: '#F3EDE2',
+                        royal: '#1E3A8A',
+                        royalDark: '#152A66',
+                        saffron: '#D97706',
+                        saffronLight: '#FEF3C7',
+                        charcoal: '#1A1A1A',
+                        muted: '#57534E',
+                    },
+                    fontFamily: {
+                        serif: ['"Lora"', '"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', '"Lora"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        editorial: '0 20px 50px -12px rgba(26, 26, 26, 0.08)',
+                        saffronGlow: '0 0 45px rgba(217, 119, 6, 0.35)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Base Editorial Styling & Custom Scrollbar */
+        :root {
+            --bg-alabaster: #FAF7F2;
+            --text-charcoal: #1A1A1A;
+            --accent-royal: #1E3A8A;
+            --accent-saffron: #D97706;
+        }
+
+        body {
+            background-color: var(--bg-alabaster);
+            color: var(--text-charcoal);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle Mandala / Sacred Geometry Watermark Pattern */
+        .sacred-grid-bg {
+            background-image: radial-gradient(rgba(30, 58, 138, 0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Glassmorphic Header & Floating Cards */
+        .glass-nav {
+            background: rgba(250, 247, 242, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(255, 253, 249, 0.93);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(217, 119, 6, 0.22);
+            box-shadow: 0 24px 60px -15px rgba(30, 58, 138, 0.12), 0 4px 16px rgba(217, 119, 6, 0.06);
+        }
+
+        /* GPU-Accelerated Smooth Transitions */
+        .gpu-layer {
+            will-change: transform, opacity;
+            transform: translateZ(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D6CFC2;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D97706;
+        }
+
+        /* Gentle Floating Animation for Sacred Flame & Badges */
+        @keyframes gentleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .animate-float {
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        /* Hide scrollbar for horizontal pill strips on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
 </head>
 
-<body>
-  <!-- Deep-Space Twinkling Galaxy & Nebula Canvas -->
-  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
-  <div class="ambient-glow" aria-hidden="true"></div>
+<body class="selection:bg-saffron/20 selection:text-royal">
 
-  <div class="page-shell">
-    <!-- 1. Floating Liquid Glass Top Capsule -->
-    <header class="top-nav-wrapper">
-      <nav class="top-capsule" aria-label="Astr0Bot Header">
-        <div class="brand-lockup">
-          <div class="om-medallion" aria-hidden="true">
-            <span class="om-symbol">ॐ</span>
-          </div>
-          <div class="brand-text-group">
-            <div class="brand-name">Astr<span>0</span>Bot</div>
-            <div class="brand-sub">A product of Shree Gurukrupa Jyotish Karyalaya</div>
-          </div>
+    <!-- ===================================================================== -->
+    <!-- STICKY GLASSMORPHIC TOP NAVIGATION BAR                                -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div
+            class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-[4.25rem] sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+            <!-- Brand Logo Mark (Kundli Diamond + Sacred Flame SVG) & Wordmark -->
+            <button onclick="navigateTo('home')"
+                class="flex items-center gap-2 sm:gap-3 text-left group focus:outline-none shrink-0">
+                <div
+                    class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-royal flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 40 40" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Vedic Kundli North-Indian Diamond Frame -->
+                        <rect x="6" y="6" width="28" height="28" rx="3" stroke="#FDE68A" stroke-width="1.6"
+                            stroke-opacity="0.85" />
+                        <path d="M20 6L34 20L20 34L6 20L20 6Z" stroke="#F59E0B" stroke-width="1.6" />
+                        <!-- Sacred Jyoti Flame in Center -->
+                        <path
+                            d="M20 12.5C20 12.5 24.5 16.8 24.5 20.5C24.5 23.1 22.5 25.2 20 25.2C17.5 25.2 15.5 23.1 15.5 20.5C15.5 16.8 20 12.5 20 12.5Z"
+                            fill="#FBBF24" />
+                        <path
+                            d="M20 16.2C20 16.2 22.1 18.4 22.1 20.3C22.1 21.6 21.1 22.6 20 22.6C18.9 22.6 17.9 21.6 17.9 20.3C17.9 18.4 20 16.2 20 16.2Z"
+                            fill="#FFFBEB" />
+                    </svg>
+                </div>
+                <div>
+                    <span
+                        class="font-display font-bold text-lg sm:text-2xl tracking-tight text-charcoal block leading-none">
+                        astr<span class="text-saffron">0</span>bot
+                    </span>
+                    <span class="text-[11px] font-medium tracking-wider uppercase text-muted hidden sm:block mt-0.5">
+                        Vedic Wisdom • Modern Clarity
+                    </span>
+                </div>
+            </button>
+
+            <!-- Center / Right Desktop Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal/85"
+                aria-label="Main Navigation">
+                <button onclick="navigateTo('home')" data-nav="home"
+                    class="nav-link py-2 border-b-2 border-saffron text-royal font-semibold transition-colors">
+                    Home (Navagraha)
+                </button>
+                <button onclick="navigateTo('philosophy')" data-nav="philosophy"
+                    class="nav-link py-2 border-b-2 border-transparent hover:text-royal transition-colors">
+                    Our Philosophy (Why Free?)
+                </button>
+                <button onclick="navigateTo('blogs')" data-nav="blogs"
+                    class="nav-link py-2 border-b-2 border-transparent hover:text-royal transition-colors">
+                    SEO Knowledge Hub (Blogs)
+                </button>
+                <button onclick="navigateTo('contact')" data-nav="contact"
+                    class="nav-link py-2 border-b-2 border-transparent hover:text-royal transition-colors">
+                    Contact Us
+                </button>
+            </nav>
+
+            <!-- Right Prominent Pill CTA + Mobile Hamburger -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button onclick="scrollToEarlyAccess()"
+                    class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-royal hover:bg-royalDark text-white text-[11px] sm:text-sm font-semibold shadow-sm hover:shadow transition-all active:scale-95 whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+                    <span>Early Access <span class="hidden md:inline opacity-85 font-normal">(Coming Soon)</span></span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+                    class="lg:hidden p-2 rounded-xl border border-charcoal/15 text-charcoal hover:bg-cream transition-colors"
+                    aria-label="Toggle Menu">
+                    <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
         </div>
 
-        <div class="status-pill" role="status">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>LAUNCHING SOON · 2027</span>
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu"
+            class="hidden lg:hidden border-t border-charcoal/10 bg-alabaster/98 px-4 pt-3 pb-5 space-y-2 shadow-xl">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" data-nav-mobile="home"
+                class="w-full text-left px-4 py-3 rounded-xl font-semibold text-royal bg-saffronLight/50">
+                Home (Navagraha 9-Planet Experience)
+            </button>
+            <button onclick="navigateTo('philosophy'); toggleMobileMenu();" data-nav-mobile="philosophy"
+                class="w-full text-left px-4 py-3 rounded-xl font-medium text-charcoal hover:bg-cream">
+                Our Philosophy (Why Free?)
+            </button>
+            <button onclick="navigateTo('blogs'); toggleMobileMenu();" data-nav-mobile="blogs"
+                class="w-full text-left px-4 py-3 rounded-xl font-medium text-charcoal hover:bg-cream">
+                SEO Knowledge Hub (Blogs & Tools)
+            </button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu();" data-nav-mobile="contact"
+                class="w-full text-left px-4 py-3 rounded-xl font-medium text-charcoal hover:bg-cream">
+                Contact Us & Panditji Inquiry
+            </button>
         </div>
-      </nav>
     </header>
 
-    <main>
-      <!-- 2. Hero Section with Animated Orbital Ring Visual -->
-      <section class="hero-section">
-        <!-- 45-degree Inclined Navagraha Orbital Rings -->
-        <div class="orbital-stage" aria-hidden="true">
-          <div class="orbit-ring orbit-ring--1">
-            <span class="graha graha-surya" title="Surya"></span>
-            <span class="graha graha-budha" title="Budha"></span>
-          </div>
-          <div class="orbit-ring orbit-ring--2">
-            <span class="graha graha-chandra" title="Chandra"></span>
-            <span class="graha graha-shukra" title="Shukra"></span>
-            <span class="graha graha-mangala" title="Mangala"></span>
-          </div>
-          <div class="orbit-ring orbit-ring--3">
-            <span class="graha graha-guru" title="Brihaspati"></span>
-            <span class="graha graha-rahu" title="Rahu"></span>
-          </div>
-          <div class="orbit-ring orbit-ring--4">
-            <span class="graha graha-shani" title="Shani"></span>
-            <span class="graha graha-ketu" title="Ketu"></span>
-          </div>
-        </div>
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: HOME PAGE (RESPONSIVE 9-PLANET NAVAGRAHA SCROLL EXPERIENCE)   -->
+    <!-- ===================================================================== -->
+    <main id="page-home" class="page-section pt-[4.25rem] sm:pt-20">
 
-        <div class="hero-eyebrow">
-          <i data-lucide="sparkles"></i>
-          <span>Classical Vedic Jyotish &times; Precision AI</span>
-        </div>
+        <!-- Responsive Scroll Track: 650vh on mobile for effortless thumb scrolling, 900vh on desktop -->
+        <section id="navagraha-scroll-track" class="relative h-[680vh] lg:h-[900vh] w-full">
+            <!-- Sticky Full-Viewport Interactive Stage (Uses 100dvh to respect mobile browser bars) -->
+            <div
+                class="sticky top-[4.25rem] sm:top-20 h-[calc(100dvh-4.25rem)] sm:h-[calc(100dvh-5rem)] w-full overflow-hidden sacred-grid-bg flex flex-col justify-between">
 
-        <h1 class="hero-title">Astr<span class="zero-accent">0</span>Bot</h1>
+                <!-- Top Editorial Micro-Header & Pill Selector inside Viewport -->
+                <div
+                    class="relative z-20 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-5 flex flex-col lg:flex-row lg:items-center justify-between gap-2 sm:gap-3 pointer-events-none">
+                    <div
+                        class="pointer-events-auto flex flex-col sm:flex-row sm:items-baseline lg:flex-col justify-between gap-1">
+                        <div
+                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-cream border border-saffron/25 text-[10px] sm:text-xs font-semibold text-royal w-fit">
+                            <span class="text-saffron">✦</span> Sacred Navagraha Mandal
+                        </div>
+                        <h1 id="stage-hero-title"
+                            class="font-display text-lg sm:text-2xl lg:text-4xl font-bold text-charcoal mt-0.5 sm:mt-1 tracking-tight leading-tight transition-opacity duration-300">
+                            Ancient Vedic Jyotish, <span class="text-royal italic">Reimagined with Clarity.</span>
+                        </h1>
+                    </div>
 
-        <div class="hero-tagline-wrapper">
-          <p class="devanagari-tagline" lang="hi">आपकी जीवन यात्रा का साथी</p>
-          <span class="english-subtagline">Your Cosmic Path, Illuminated</span>
-        </div>
+                    <!-- Interactive 9-Planet Quick-Jump Pill Selector (Auto-scrolls active pill on mobile) -->
+                    <div id="planet-pills-strip"
+                        class="pointer-events-auto flex items-center gap-1 sm:gap-1.5 bg-white/90 backdrop-blur-md p-1 sm:p-1.5 rounded-full border border-charcoal/10 shadow-sm overflow-x-auto w-full lg:w-auto max-w-full no-scrollbar"
+                        role="tablist" aria-label="Jump to Navagraha Planet">
+                        <button onclick="jumpToPlanet(0)" data-planet-pill="0"
+                            class="planet-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-royal text-white transition-all whitespace-nowrap shrink-0">01
+                            Surya</button>
+                        <button onclick="jumpToPlanet(1)" data-planet-pill="1"
+                            class="planet-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium text-charcoal/75 hover:bg-cream transition-all whitespace-nowrap shrink-0">02
+                            Chandra</button>
+                        <button onclick="jumpToPlanet(2)" data-planet-pill="2"
+                            class="planet-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium text-charcoal/75 hover:bg-cream transition-all whitespace-nowrap shrink-0">03
+                            Mangal</button>
+                        <button onclick="jumpToPlanet(3)" data-planet-pill="3"
+                            class="planet-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium text-charcoal/75 hover:bg-cream transition-all whitespace-nowrap shrink-0">04
+                            Budha</button>
+                        <button onclick="jumpToPlanet(4)" data-planet-pill="4"
+                            class="planet-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium text-charcoal/75 hover:bg-cream transition-all whitespace-nowrap shrink-0">05
+                            Brihaspati</button>
+                        <button onclick="jumpToPlanet(5)" data-planet-pill="5"
+                            class="planet-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium text-charcoal/75 hover:bg-cream transition-all whitespace-nowrap shrink-0">06
+                            Shukra</button>
+                        <button onclick="jumpToPlanet(6)" data-planet-pill="6"
+                            class="planet-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium text-charcoal/75 hover:bg-cream transition-all whitespace-nowrap shrink-0">07
+                            Shani</button>
+                        <button onclick="jumpToPlanet(7)" data-planet-pill="7"
+                            class="planet-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium text-charcoal/75 hover:bg-cream transition-all whitespace-nowrap shrink-0">08
+                            Rahu</button>
+                        <button onclick="jumpToPlanet(8)" data-planet-pill="8"
+                            class="planet-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium text-charcoal/75 hover:bg-cream transition-all whitespace-nowrap shrink-0">09
+                            Ketu</button>
+                    </div>
+                </div>
 
-        <p class="hero-description">
-          <strong>Shree Gurukrupa Jyotish Karyalaya</strong> unites centuries-old Parashari &amp; Siddhantic Vedic
-          wisdom with real-time AI intelligence—delivering authentic Acharya consultations, hyper-accurate Panchang, and
-          deeply personalized Kundli guidance in one serene space.
-        </p>
+                <!-- Center Stage: Responsive Solar System Canvas + Floating Service Showcase Card -->
+                <div
+                    class="relative flex-1 min-h-0 w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-evenly lg:justify-between gap-2 sm:gap-4 py-1 sm:py-2">
+                    <!-- Interactive HTML5 Canvas for 9-Planet Solar System / Orbital Rings -->
+                    <div id="solar-canvas-wrapper"
+                        class="relative w-full lg:w-[55%] flex-1 min-h-[165px] max-h-[34vh] sm:max-h-[40vh] lg:max-h-[68vh] lg:h-[68vh] flex items-center justify-center">
+                        <canvas id="navagraha-canvas" class="w-full h-full cursor-pointer touch-manipulation"></canvas>
+                        <!-- Subtle Hint for direct planet click -->
+                        <span
+                            class="hidden sm:inline-block absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[11px] font-medium text-muted/85 bg-alabaster/90 px-3 py-0.5 rounded-full border border-charcoal/10 pointer-events-none whitespace-nowrap">
+                            Tip: Scroll smoothly or tap any Graha sphere
+                        </span>
+                    </div>
 
-        <!-- Interactive Early-Access / Notify Me Capsule -->
-        <div class="waitlist-container">
-          <form id="waitlist-form" class="waitlist-capsule" novalidate>
-            <div class="waitlist-input-wrap">
-              <i data-lucide="bell-ring"></i>
-              <input type="text" id="waitlist-input" class="waitlist-input"
-                placeholder="Enter your email or WhatsApp for early access"
-                aria-label="Enter your email or WhatsApp for early access" autocomplete="email" required />
+                    <!-- Floating Glassmorphic Service Showcase Card -->
+                    <div class="w-full lg:w-[43%] z-20 shrink-0">
+                        <div id="planet-service-card"
+                            class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 gpu-layer transition-all duration-300">
+                            <!-- Top Milestone Row: 01 / 09 Progress & Quick-Jump Dots -->
+                            <div class="flex items-center justify-between gap-2 mb-2.5 sm:mb-4">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span id="card-index-badge"
+                                        class="inline-flex items-center justify-center px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-royal text-white text-[11px] sm:text-xs font-bold tracking-wider shrink-0">
+                                        01 / 09
+                                    </span>
+                                    <span id="card-sanskrit-tag"
+                                        class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider sm:tracking-widest text-saffron truncate">
+                                        SURYA • THE SOUL & SOVEREIGN
+                                    </span>
+                                </div>
+
+                                <!-- 9 Quick-Jump Dots -->
+                                <div id="card-dots-container" class="flex items-center gap-1 sm:gap-1.5 shrink-0"
+                                    aria-label="Planet Milestone Dots">
+                                    <!-- Populated dynamically by JS -->
+                                </div>
+                            </div>
+
+                            <!-- Planet & Feature Headline -->
+                            <div class="flex items-start gap-2.5 sm:gap-3.5 mb-2 sm:mb-3">
+                                <div id="card-planet-emblem"
+                                    class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 text-white font-serif font-bold text-base sm:text-lg shadow-md"
+                                    style="background: linear-gradient(135deg, #F59E0B, #B45309);">
+                                    ☉
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 id="card-title"
+                                        class="font-serif text-base sm:text-xl lg:text-2xl font-bold text-charcoal leading-snug line-clamp-2">
+                                        Surya (Sun) — Core Astrology & Kundli
+                                    </h2>
+                                    <p id="card-subtitle"
+                                        class="text-[11px] sm:text-sm font-medium text-royal mt-0.5 truncate">
+                                        Instant Vedic Birth Chart & Foundational Life Blueprint
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Detailed Description -->
+                            <p id="card-description"
+                                class="text-xs sm:text-sm lg:text-base text-charcoal/85 leading-relaxed mb-3 sm:mb-4 line-clamp-3 sm:line-clamp-none">
+                                Generate accurate North & South Indian Vedic Kundlis in seconds. Explore exact planetary
+                                degrees, Nakshatra padas, Vimshottari Dasha timelines, and clear, jargon-free life
+                                insights.
+                            </p>
+
+                            <!-- Key Highlights / Pillars -->
+                            <div id="card-highlights" class="grid grid-cols-2 gap-1.5 sm:gap-2 mb-3 sm:mb-5">
+                                <div
+                                    class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm text-charcoal/90 bg-alabaster/90 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl border border-charcoal/5 truncate">
+                                    <span class="text-saffron font-bold shrink-0">✓</span> <span
+                                        class="truncate">Instant Lagna & Navamsa</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm text-charcoal/90 bg-alabaster/90 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl border border-charcoal/5 truncate">
+                                    <span class="text-saffron font-bold shrink-0">✓</span> <span class="truncate">100%
+                                        Free Forever</span>
+                                </div>
+                            </div>
+
+                            <!-- Card Action Controls -->
+                            <div
+                                class="flex items-center justify-between gap-2 pt-2.5 sm:pt-3 border-t border-charcoal/10">
+                                <button id="card-cta-btn" onclick="handlePlanetCardAction()"
+                                    class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-saffron hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all min-w-0">
+                                    <span id="card-cta-text" class="truncate">Explore Free Kundli Guide</span>
+                                    <span class="shrink-0">→</span>
+                                </button>
+
+                                <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                                    <button onclick="stepPlanet(-1)"
+                                        class="px-2.5 py-2 sm:p-2 rounded-xl border border-charcoal/15 hover:bg-cream text-charcoal text-xs font-semibold transition-colors active:scale-95"
+                                        aria-label="Previous Planet">
+                                        ← <span class="hidden sm:inline">Prev</span>
+                                    </button>
+                                    <button onclick="stepPlanet(1)"
+                                        class="px-2.5 py-2 sm:p-2 rounded-xl border border-charcoal/15 hover:bg-cream text-charcoal text-xs font-semibold transition-colors active:scale-95"
+                                        aria-label="Next Planet">
+                                        <span class="hidden sm:inline">Next</span> →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Scroll Prompt & Linear Progress Hairline -->
+                <div class="relative z-20 w-full pb-2.5 sm:pb-3 pt-0.5 px-4 text-center shrink-0">
+                    <div id="scroll-prompt-banner"
+                        class="inline-flex items-center gap-1.5 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-white/90 border border-charcoal/10 shadow-sm text-[11px] sm:text-sm font-medium text-charcoal animate-float transition-opacity duration-300">
+                        <span class="text-saffron font-bold">↓</span>
+                        <span>Scroll to explore the 9 Grahas</span>
+                    </div>
+                    <!-- Ultra-thin progress bar -->
+                    <div
+                        class="max-w-xs sm:max-w-md mx-auto mt-1.5 sm:mt-2.5 h-1 bg-charcoal/10 rounded-full overflow-hidden">
+                        <div id="scroll-progress-bar"
+                            class="h-full bg-gradient-to-r from-royal via-saffron to-amber-500 w-[11%] transition-all duration-150">
+                        </div>
+                    </div>
+                </div>
             </div>
-            <button type="submit" class="waitlist-btn">
-              <span>Notify Me at Launch</span>
-              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-            </button>
-          </form>
+        </section>
 
-          <div id="vip-confirmed" class="vip-confirmed-card" role="status" aria-live="polite">
-            <div class="vip-confirmed-text">
-              <div>
-                You're on the VIP cosmic waitlist ✨
-                <span id="vip-saved-contact" class="vip-sub-contact"></span>
-              </div>
+        <!-- ===================================================================== -->
+        <!-- APP DOWNLOAD & EARLY ACCESS WAITLIST SECTION (END OF SCROLL)          -->
+        <!-- ===================================================================== -->
+        <section id="early-access-section"
+            class="relative py-14 sm:py-24 lg:py-28 px-3.5 sm:px-6 lg:px-8 bg-gradient-to-b from-alabaster via-cream/70 to-alabaster border-t border-charcoal/10">
+            <div class="max-w-7xl mx-auto">
+                <div
+                    class="bg-royal rounded-3xl sm:rounded-[2.25rem] p-6 sm:p-10 lg:p-16 text-white shadow-editorial relative overflow-hidden">
+                    <!-- Decorative Sacred Rings in Background -->
+                    <div
+                        class="absolute -right-24 -top-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full border border-white/10 pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute -right-12 -top-12 w-56 sm:w-72 h-56 sm:h-72 rounded-full border border-amber-400/20 pointer-events-none">
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center relative z-10">
+                        <!-- Left Content & Waitlist Form -->
+                        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+                            <div
+                                class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/10 border border-amber-300/30 text-amber-300 text-[11px] sm:text-xs font-semibold tracking-wide uppercase">
+                                <span>✦</span> Launching Soon on iOS & Android
+                            </div>
+
+                            <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+                                Carry Calm, Ethical Vedic Guidance in Your Pocket.
+                            </h2>
+
+                            <p class="text-white/85 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+                                No per-minute billing anxiety. No fear-based remedies. Join thousands of families across
+                                India getting early access to <strong
+                                    class="text-amber-300 font-semibold">astr0bot</strong>—featuring instant AI Kundli &
+                                Palmistry plus zero-commission Panditji appointments.
+                            </p>
+
+                            <!-- Official-Style App Store & Play Store Badges Tagged "Coming Soon" -->
+                            <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4 pt-1">
+                                <!-- Google Play Store Badge -->
+                                <div
+                                    class="relative flex items-center justify-between sm:justify-start gap-3 px-4 sm:px-5 py-3 rounded-2xl bg-charcoal/90 border border-white/15 shadow-lg">
+                                    <div class="flex items-center gap-3">
+                                        <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" viewBox="0 0 24 24" fill="none">
+                                            <path
+                                                d="M3.6 2.4C3.3 2.7 3.1 3.2 3.1 3.9V20.1C3.1 20.8 3.3 21.3 3.6 21.6L3.8 21.7L12.9 12.6V12.4V12.2L3.8 3.1L3.6 2.4Z"
+                                                fill="#38BDF8" />
+                                            <path
+                                                d="M15.9 15.6L12.9 12.6V12.4V12.2L15.9 9.2L16.1 9.3L19.7 11.3C20.7 11.9 20.7 12.9 19.7 13.5L16.1 15.5L15.9 15.6Z"
+                                                fill="#FBBF24" />
+                                            <path d="M16.1 15.5L12.9 12.4L3.6 21.6C4 22 4.6 22 5.3 21.6L16.1 15.5Z"
+                                                fill="#F43F5E" />
+                                            <path d="M16.1 9.3L5.3 3.2C4.6 2.8 4 2.8 3.6 3.2L12.9 12.4L16.1 9.3Z"
+                                                fill="#34D399" />
+                                        </svg>
+                                        <div>
+                                            <div class="text-[10px] uppercase tracking-wider text-white/70">Get it on
+                                            </div>
+                                            <div class="text-sm sm:text-base font-bold leading-tight">Google Play</div>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-full bg-amber-400 text-charcoal text-[10px] font-extrabold uppercase tracking-wide shrink-0">
+                                        Coming Soon
+                                    </span>
+                                </div>
+
+                                <!-- Apple App Store Badge -->
+                                <div
+                                    class="relative flex items-center justify-between sm:justify-start gap-3 px-4 sm:px-5 py-3 rounded-2xl bg-charcoal/90 border border-white/15 shadow-lg">
+                                    <div class="flex items-center gap-3">
+                                        <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 fill-white" viewBox="0 0 24 24">
+                                            <path
+                                                d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.1 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z" />
+                                        </svg>
+                                        <div>
+                                            <div class="text-[10px] uppercase tracking-wider text-white/70">Download on
+                                                the</div>
+                                            <div class="text-sm sm:text-base font-bold leading-tight">App Store</div>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-full bg-amber-400 text-charcoal text-[10px] font-extrabold uppercase tracking-wide shrink-0">
+                                        Coming Soon
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Instant Email / WhatsApp Early Access Notify Form -->
+                            <form id="waitlist-form" onsubmit="submitWaitlist(event)" class="pt-1 sm:pt-2 max-w-xl">
+                                <label for="waitlist-input"
+                                    class="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-amber-200 mb-2">
+                                    Get Priority Invite via Email or WhatsApp
+                                </label>
+                                <div class="flex flex-col sm:flex-row gap-2.5">
+                                    <input id="waitlist-input" type="text" required
+                                        placeholder="Enter Email or +91 WhatsApp Number..."
+                                        class="flex-1 px-4 py-3 sm:py-3.5 rounded-2xl bg-white text-charcoal placeholder:text-muted text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                                    <button type="submit"
+                                        class="px-6 py-3 sm:py-3.5 rounded-2xl bg-saffron hover:bg-amber-500 text-white font-bold text-sm shadow-lg transition-all whitespace-nowrap active:scale-95">
+                                        Notify Me Free ✦
+                                    </button>
+                                </div>
+                                <p id="waitlist-feedback"
+                                    class="hidden mt-3 text-xs sm:text-sm font-medium text-amber-300 bg-white/10 px-4 py-2.5 rounded-xl border border-amber-300/30">
+                                    <!-- Populated on submit -->
+                                </p>
+                            </form>
+                        </div>
+
+                        <!-- Right Sleek Mobile App Mockup Showcase -->
+                        <div class="lg:col-span-5 flex justify-center mt-2 lg:mt-0">
+                            <div
+                                class="w-full max-w-[285px] sm:max-w-[315px] rounded-[2.4rem] sm:rounded-[2.6rem] bg-charcoal p-2.5 sm:p-3 shadow-2xl border-4 border-white/15">
+                                <div
+                                    class="bg-alabaster text-charcoal rounded-[1.95rem] sm:rounded-[2.1rem] overflow-hidden p-4 sm:p-5 space-y-3.5 sm:space-y-4">
+                                    <!-- Phone Notch & Status -->
+                                    <div
+                                        class="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-muted">
+                                        <span>9:41 AM</span>
+                                        <span class="w-14 sm:w-16 h-3.5 sm:h-4 bg-charcoal rounded-full"></span>
+                                        <span>5G • 100%</span>
+                                    </div>
+
+                                    <!-- App Greeting Header -->
+                                    <div class="flex items-center justify-between pt-1">
+                                        <div>
+                                            <p class="text-[11px] text-muted font-medium">Namaste, Aarav Ji 🙏</p>
+                                            <h3 class="font-serif font-bold text-sm sm:text-base text-charcoal">Today's
+                                                Shubh Panchang</h3>
+                                        </div>
+                                        <span
+                                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-saffronLight text-saffron flex items-center justify-center font-bold text-sm">ॐ</span>
+                                    </div>
+
+                                    <!-- Abhijit Muhurat Highlight Card -->
+                                    <div class="p-3 sm:p-3.5 rounded-2xl bg-royal text-white space-y-1">
+                                        <div
+                                            class="flex items-center justify-between text-[10px] uppercase tracking-wider text-amber-300 font-bold">
+                                            <span>Abhijit Muhurat</span>
+                                            <span>Auspicious</span>
+                                        </div>
+                                        <div class="text-xs sm:text-sm font-bold">11:58 AM – 12:46 PM</div>
+                                        <div class="text-[10px] sm:text-[11px] text-white/80">Shukla Paksha • Rohini
+                                            Nakshatra</div>
+                                    </div>
+
+                                    <!-- Quick AI & Panditji Actions -->
+                                    <div class="grid grid-cols-2 gap-2 sm:gap-2.5">
+                                        <div class="p-2.5 sm:p-3 rounded-2xl bg-cream border border-saffron/20">
+                                            <div class="text-base mb-0.5 sm:mb-1">🖐️</div>
+                                            <div class="text-xs font-bold text-charcoal">AI Palm Scan</div>
+                                            <div class="text-[10px] text-muted">Instant Line Read</div>
+                                        </div>
+                                        <div class="p-2.5 sm:p-3 rounded-2xl bg-cream border border-saffron/20">
+                                            <div class="text-base mb-0.5 sm:mb-1">🪔</div>
+                                            <div class="text-xs font-bold text-charcoal">Ask Panditji</div>
+                                            <div class="text-[10px] text-emerald-700 font-semibold">₹0 / min • Direct
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- AI Chat Snippet -->
+                                    <div class="p-3 rounded-2xl bg-white border border-charcoal/10 shadow-sm space-y-1">
+                                        <div
+                                            class="flex items-center gap-1.5 text-[10px] font-bold text-royal uppercase">
+                                            <span>✦ astr0bot AI Companion</span>
+                                        </div>
+                                        <p class="text-[11px] text-charcoal/85 leading-relaxed">
+                                            "Your Chandra is well-placed in the 4th Bhava today—ideal for family harmony
+                                            and starting new study."
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <button type="button" id="vip-reset" class="vip-reset-btn">Update</button>
-          </div>
-
-          <p id="waitlist-feedback" class="waitlist-feedback">
-            Priority beta invites &amp; complimentary launch Janam Kundli analysis for early members.
-          </p>
-        </div>
-      </section>
-
-      <!-- 3. "What's Coming" — 6 Futuristic Astrology Modules Grid -->
-      <section class="modules-section" aria-labelledby="modules-title">
-        <div class="section-header">
-          <span class="section-kicker">What’s Coming</span>
-          <h2 id="modules-title" class="section-heading">Six Pillars of Cosmic Clarity</h2>
-          <p class="section-sub">
-            Engineered with mathematical astronomical precision and anchored in authentic Guru-Shishya Vedic lineage.
-          </p>
-        </div>
-
-        <div class="modules-grid">
-          <!-- Module 1 -->
-          <article class="glass-card">
-            <div class="card-top-row">
-              <div class="icon-badge">
-                <i data-lucide="video"></i>
-              </div>
-              <span class="module-index">01</span>
-            </div>
-            <h3 class="card-title">Talk to Panditji (1-on-1 Live Acharya Consultation)</h3>
-            <p class="card-desc">
-              Direct audio/video sessions with verified Vedic Acharyas of Shree Gurukrupa Jyotish Karyalaya for Janam
-              Kundli &amp; life guidance.
-            </p>
-          </article>
-
-          <!-- Module 2 -->
-          <article class="glass-card">
-            <div class="card-top-row">
-              <div class="icon-badge">
-                <i data-lucide="cpu"></i>
-              </div>
-              <span class="module-index">02</span>
-            </div>
-            <h3 class="card-title">Acharya AI (24/7 Vedic AI Companion)</h3>
-            <p class="card-desc">
-              Instant, personalized astrological clarity, Kundli Q&amp;A, and planetary transit insights powered by
-              classical Jyotish rules.
-            </p>
-          </article>
-
-          <!-- Module 3 -->
-          <article class="glass-card">
-            <div class="card-top-row">
-              <div class="icon-badge">
-                <i data-lucide="sun-moon"></i>
-              </div>
-              <span class="module-index">03</span>
-            </div>
-            <h3 class="card-title">Live Daily Panchang &amp; Choghadiya</h3>
-            <p class="card-desc">
-              City-accurate Tithi, Nakshatra, Yoga, Karana, Rahu Kaal, and Abhijit Muhurat with North, South &amp;
-              Gregorian calendar views.
-            </p>
-          </article>
-
-          <!-- Module 4 -->
-          <article class="glass-card">
-            <div class="card-top-row">
-              <div class="icon-badge">
-                <i data-lucide="compass"></i>
-              </div>
-              <span class="module-index">04</span>
-            </div>
-            <h3 class="card-title">AI Shubh Muhurat Finder</h3>
-            <p class="card-desc">
-              Precision auspicious timing recommendations for marriage, business launches, property, and sacred
-              milestones.
-            </p>
-          </article>
-
-          <!-- Module 5 -->
-          <article class="glass-card">
-            <div class="card-top-row">
-              <div class="icon-badge">
-                <i data-lucide="flame"></i>
-              </div>
-              <span class="module-index">05</span>
-            </div>
-            <h3 class="card-title">Vedic Pooja &amp; Kundli Matchmaking</h3>
-            <p class="card-desc">
-              Authentic online Sankalp Pooja bookings, Graha Shanti rituals, and deep Ashtakoota compatibility analysis.
-            </p>
-          </article>
-
-          <!-- Module 6 -->
-          <article class="glass-card">
-            <div class="card-top-row">
-              <div class="icon-badge">
-                <i data-lucide="gem"></i>
-              </div>
-              <span class="module-index">06</span>
-            </div>
-            <h3 class="card-title">Energized Astr0Bot Store &amp; Jyotish Wisdom</h3>
-            <p class="card-desc">
-              Lab-certified gemstones, energized Rudraksha, Siddha Yantras, and classical articles by our Acharya desk.
-            </p>
-          </article>
-        </div>
-      </section>
+        </section>
     </main>
 
-    <!-- 4. Clean Minimalist Footer -->
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <span class="footer-om" aria-hidden="true">ॐ</span>
-          <span>Astr0Bot</span>
-          <span class="footer-divider">&middot;</span>
-          <span class="footer-lineage">A product of Shree Gurukrupa Jyotish Karyalaya</span>
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: OUR PHILOSOPHY & ECOSYSTEM (EXTRA VALUE-ADD PAGE)             -->
+    <!-- ===================================================================== -->
+    <section id="page-philosophy"
+        class="page-section hidden pt-24 sm:pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- Hero Banner -->
+        <div class="max-w-3xl mx-auto text-center space-y-5 mb-16">
+            <div
+                class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-saffronLight text-saffron text-xs font-bold uppercase tracking-wider">
+                <span>✦</span> Our Dharma & Ethical Charter
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-charcoal leading-tight">
+                Why <span class="text-royal">astr0bot</span> is Free—and Built on Sacred Trust.
+            </h1>
+            <p class="text-base sm:text-lg text-muted leading-relaxed">
+                Vedic Jyotish was never meant to be a ticking taxi meter that profits from human anxiety. We combine
+                fast, empathetic AI with respected human Acharyas so every generation receives calm, truthful guidance.
+            </p>
         </div>
 
-        <div class="footer-right">
-          <a href="mailto:namaste@astr0bot.com?subject=Astr0Bot%20Early%20Access%20%26%20Inquiry"
-            class="footer-contact">
-            <i data-lucide="mail"></i>
-            <span>namaste@astr0bot.com</span>
-          </a>
-          <p class="footer-copy">
-            &copy; 2026 Astr0Bot &middot; Shree Gurukrupa Jyotish Karyalaya. All rights reserved.
-          </p>
+        <!-- Visual Comparison: AI Companion vs. Real Panditji Wisdom -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+            <!-- Pillar 1: AI as Quick Companion -->
+            <div class="bg-white rounded-3xl p-7 sm:p-10 border border-charcoal/10 shadow-editorial space-y-5">
+                <div
+                    class="w-12 h-12 rounded-2xl bg-royal/10 text-royal flex items-center justify-center text-2xl font-bold">
+                    ⚡
+                </div>
+                <div class="text-xs font-bold uppercase tracking-widest text-royal">Layer 01 • Instant Clarity</div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+                    AI as a Quick Spiritual Companion
+                </h2>
+                <p class="text-charcoal/80 leading-relaxed text-sm sm:text-base">
+                    Trained on classical Brihat Parashara Hora Shastra, Muhurta Chintamani, and authentic Panchang
+                    algorithms, our AI answers everyday questions in seconds—24/7, in simple English and Hindi.
+                </p>
+                <ul class="space-y-3 pt-2 text-sm text-charcoal/90">
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-saffron font-bold mt-0.5">✦</span>
+                        <span><strong>Instant Kundli & Planetary Degrees:</strong> Zero wait time for Lagna, Navamsa,
+                            and Dasha calculations.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-saffron font-bold mt-0.5">✦</span>
+                        <span><strong>Camera AI Palmistry & Numerology:</strong> Gentle, non-alarmist overviews of Life,
+                            Head, and Heart lines.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-saffron font-bold mt-0.5">✦</span>
+                        <span><strong>Daily Panchang & Vrat Reminders:</strong> Never miss an Ekadashi, Pradosh, or
+                            Abhijit Muhurat.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Pillar 2: Real Humans for Deep Wisdom -->
+            <div class="bg-cream rounded-3xl p-7 sm:p-10 border border-saffron/30 shadow-editorial space-y-5">
+                <div
+                    class="w-12 h-12 rounded-2xl bg-saffron text-white flex items-center justify-center text-2xl font-bold">
+                    🪔
+                </div>
+                <div class="text-xs font-bold uppercase tracking-widest text-saffron">Layer 02 • Human Empathy & Shastra
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+                    Real Panditjis Without ₹/Minute Meters
+                </h2>
+                <p class="text-charcoal/80 leading-relaxed text-sm sm:text-base">
+                    Life’s sacred milestones—marriage Gun Milan, Griha Pravesh, career transitions, or grief—deserve the
+                    lived wisdom of a real Acharya, never a rushed countdown timer.
+                </p>
+                <ul class="space-y-3 pt-2 text-sm text-charcoal/90">
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-royal font-bold mt-0.5">✦</span>
+                        <span><strong>Zero Per-Minute Billing:</strong> Book calm, scheduled 1-on-1 appointments without
+                            watching a wallet drain.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-royal font-bold mt-0.5">✦</span>
+                        <span><strong>Anti-Fear-Mongering Pledge:</strong> We strictly prohibit scary "Dosh" upsells or
+                            expensive unverified rituals.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-royal font-bold mt-0.5">✦</span>
+                        <span><strong>How We Sustain Free Access:</strong> Optional, transparent purchases of
+                            lab-certified gemstones, Rudraksha, and Pooja samagri in our Astro Store.</span>
+                    </li>
+                </ul>
+            </div>
         </div>
-      </div>
+
+        <!-- Built for Every Generation Section -->
+        <div class="bg-white rounded-3xl p-7 sm:p-12 border border-charcoal/10 shadow-sm">
+            <div class="max-w-2xl mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-saffron">Intergenerational Design</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-charcoal mt-1">
+                    Thoughtfully Crafted for Parents, Elders, Millennials & Gen-Z
+                </h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-alabaster border border-charcoal/5 space-y-2">
+                    <div class="text-2xl">👵🏽👴🏽</div>
+                    <h3 class="font-serif font-bold text-lg text-charcoal">For Parents & Elders</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Warm alabaster contrast, generous serif typography, one-tap morning Aartis, and effortless
+                        Panchang & Ekadashi alerts without confusing clutter.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-alabaster border border-charcoal/5 space-y-2">
+                    <div class="text-2xl">💼🏡</div>
+                    <h3 class="font-serif font-bold text-lg text-charcoal">For Millennials & Families</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Multi-profile family Kundlis, transparent Gun Milan compatibility reports, and direct Panditji
+                        scheduling for Griha Pravesh or naming ceremonies.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-alabaster border border-charcoal/5 space-y-2">
+                    <div class="text-2xl">✨📱</div>
+                    <h3 class="font-serif font-bold text-lg text-charcoal">For Gen-Z Seekers</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Instant camera palm scans, aesthetic Tarot & Numerology reflections, and philosophical Vedic
+                        wisdom grounded in mindfulness rather than superstition.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-charcoal/10 flex flex-wrap items-center justify-between gap-4">
+                <p class="text-sm font-medium text-charcoal">Want to experience the 9 Grahas or speak with an Acharya?
+                </p>
+                <div class="flex gap-3">
+                    <button onclick="navigateTo('home')"
+                        class="px-5 py-2.5 rounded-xl border border-royal text-royal font-semibold text-sm hover:bg-royal/5 transition-colors">
+                        Explore 9 Grahas
+                    </button>
+                    <button onclick="navigateTo('contact')"
+                        class="px-5 py-2.5 rounded-xl bg-royal text-white font-semibold text-sm hover:bg-royalDark transition-colors">
+                        Book Free Panditji Slot
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: SEO KNOWLEDGE HUB & BLOGS (/blogs — BUILT FOR ORGANIC SCALE)  -->
+    <!-- ===================================================================== -->
+    <section id="page-blogs" class="page-section hidden pt-24 sm:pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- SEO Hub Header & Search -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div class="max-w-2xl space-y-3">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream border border-saffron/30 text-xs font-bold text-royal uppercase tracking-wider">
+                    <span>📖</span> Vedic Granthalaya • SEO Knowledge Hub
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal">
+                    Scriptures, Panchang & Jyotish Guides
+                </h1>
+                <p class="text-muted text-sm sm:text-base">
+                    Authentic, peer-reviewed Vedic knowledge authored by verified Acharyas and Sanskrit scholars.
+                </p>
+            </div>
+
+            <!-- Live Search Bar -->
+            <div class="w-full lg:w-80">
+                <label for="blog-search" class="sr-only">Search Vedic Articles</label>
+                <div class="relative">
+                    <input id="blog-search" type="text" oninput="filterBlogs()"
+                        placeholder="Search Kundli, Ekadashi, Rahu..."
+                        class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron shadow-sm" />
+                    <svg class="w-4 h-4 text-muted absolute left-3.5 top-3.5" fill="none" stroke="currentColor"
+                        stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Programmatic SEO Quick-Tools Strip (3 Interactive Mini-Widgets) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+            <!-- Widget 1: Today's Panchang Summary -->
+            <div
+                class="bg-white rounded-2xl p-5 border border-charcoal/10 shadow-sm flex flex-col justify-between space-y-3">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-saffron">Live Panchang</span>
+                        <span
+                            class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Shubh
+                            Day</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-charcoal mt-1">Today's Panchang Summary</h3>
+                    <div class="mt-2.5 space-y-1 text-xs text-charcoal/85">
+                        <div class="flex justify-between py-1 border-b border-charcoal/5"><span
+                                class="text-muted">Tithi:</span><span class="font-semibold">Margashirsha Krishna
+                                Ashtami</span></div>
+                        <div class="flex justify-between py-1 border-b border-charcoal/5"><span
+                                class="text-muted">Nakshatra:</span><span class="font-semibold">Uttara Phalguni</span>
+                        </div>
+                        <div class="flex justify-between py-1"><span class="text-muted">Abhijit Muhurat:</span><span
+                                class="font-semibold text-royal">11:54 AM – 12:38 PM</span></div>
+                    </div>
+                </div>
+                <button onclick="openBlogArticle('panchang-guide')"
+                    class="text-xs font-bold text-royal hover:text-saffron text-left transition-colors">
+                    Read How Panchang Works →
+                </button>
+            </div>
+
+            <!-- Widget 2: 2026 Festival & Ekadashi Calendar -->
+            <div
+                class="bg-white rounded-2xl p-5 border border-charcoal/10 shadow-sm flex flex-col justify-between space-y-3">
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-royal">2026 Vrat
+                            Calendar</span>
+                        <span class="text-xs font-semibold text-saffron bg-saffronLight px-2 py-0.5 rounded-full">Dec
+                            2026</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-charcoal mt-1">Upcoming Ekadashi & Parva</h3>
+                    <div class="mt-2.5 space-y-1 text-xs text-charcoal/85">
+                        <div class="flex justify-between py-1 border-b border-charcoal/5"><span
+                                class="font-semibold">Saphala Ekadashi</span><span class="text-muted">Dec 11,
+                                2026</span></div>
+                        <div class="flex justify-between py-1 border-b border-charcoal/5"><span
+                                class="font-semibold">Somvati Amavasya</span><span class="text-muted">Dec 15,
+                                2026</span></div>
+                        <div class="flex justify-between py-1"><span class="font-semibold">Mokshada Ekadashi</span><span
+                                class="text-muted">Dec 26, 2026</span></div>
+                    </div>
+                </div>
+                <button onclick="openBlogArticle('ekadashi-vrat-vidhi')"
+                    class="text-xs font-bold text-royal hover:text-saffron text-left transition-colors">
+                    Explore Ekadashi Vrat Vidhi →
+                </button>
+            </div>
+
+            <!-- Widget 3: Interactive Free Rashi Finder -->
+            <div
+                class="bg-cream rounded-2xl p-5 border border-saffron/30 shadow-sm flex flex-col justify-between space-y-3">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-saffron">Interactive
+                        Mini-Tool</span>
+                    <h3 class="font-serif font-bold text-lg text-charcoal mt-1">Free Naam Rashi Finder</h3>
+                    <p class="text-xs text-muted mt-0.5">Select your birth name's starting syllable to discover your
+                        Vedic Chandra Rashi:</p>
+                    <select id="rashi-syllable-select" onchange="calculateQuickRashi()"
+                        class="mt-2.5 w-full px-3 py-2 rounded-xl bg-white border border-charcoal/15 text-xs font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-saffron">
+                        <option value="">-- Choose Starting Syllable --</option>
+                        <option value="Mesha (Aries) • Lord Mangal">Chu, Che, Cho, La, Li, Lu, Le, Lo, A</option>
+                        <option value="Vrishabha (Taurus) • Lord Shukra">I, U, E, O, Va, Vi, Vu, Ve, Vo</option>
+                        <option value="Mithuna (Gemini) • Lord Budha">Ka, Ki, Ku, Gha, Ing, Chha, Ke, Ko, Ha</option>
+                        <option value="Karka (Cancer) • Lord Chandra">Hi, Hu, He, Ho, Da, Di, Du, De, Do</option>
+                        <option value="Simha (Leo) • Lord Surya">Ma, Mi, Mu, Me, Mo, Ta, Ti, Tu, Te</option>
+                        <option value="Kanya (Virgo) • Lord Budha">To, Pa, Pi, Pu, Sha, Na, Tha, Pe, Po</option>
+                        <option value="Tula (Libra) • Lord Shukra">Ra, Ri, Ru, Re, Ro, Ta, Ti, Tu, Te</option>
+                        <option value="Vrishchika (Scorpio) • Lord Mangal">To, Na, Ni, Nu, Ne, No, Ya, Yi, Yu</option>
+                        <option value="Dhanu (Sagittarius) • Lord Brihaspati">Ye, Yo, Bha, Bhi, Bhu, Dha, Pha, Dha, Bhe
+                        </option>
+                        <option value="Makara (Capricorn) • Lord Shani">Bho, Ja, Ji, Khi, Khu, Khe, Kho, Ga, Gi</option>
+                        <option value="Kumbha (Aquarius) • Lord Shani">Gu, Ge, Go, Sa, Si, Su, Se, So, Da</option>
+                        <option value="Meena (Pisces) • Lord Brihaspati">Di, Du, Tha, Jha, Yan, De, Do, Cha, Chi
+                        </option>
+                    </select>
+                </div>
+                <div id="rashi-result-box"
+                    class="text-xs font-bold text-royal bg-white/90 px-3 py-2 rounded-xl border border-royal/15">
+                    Select a syllable above for instant Rashi insight.
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Topic Cluster Filter Pills -->
+        <div id="blog-category-pills" class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
+            <button onclick="selectBlogCategory('All')" data-cat="All"
+                class="blog-cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-royal text-white whitespace-nowrap transition-all">All</button>
+            <button onclick="selectBlogCategory('Daily Panchang & Vrat')" data-cat="Daily Panchang & Vrat"
+                class="blog-cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-charcoal/15 text-charcoal hover:bg-cream whitespace-nowrap transition-all">Daily
+                Panchang & Vrat</button>
+            <button onclick="selectBlogCategory('Kundli & Grahas')" data-cat="Kundli & Grahas"
+                class="blog-cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-charcoal/15 text-charcoal hover:bg-cream whitespace-nowrap transition-all">Kundli
+                & Grahas</button>
+            <button onclick="selectBlogCategory('Vastu & Muhurat')" data-cat="Vastu & Muhurat"
+                class="blog-cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-charcoal/15 text-charcoal hover:bg-cream whitespace-nowrap transition-all">Vastu
+                & Muhurat</button>
+            <button onclick="selectBlogCategory('Mantras & Scriptures')" data-cat="Mantras & Scriptures"
+                class="blog-cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-charcoal/15 text-charcoal hover:bg-cream whitespace-nowrap transition-all">Mantras
+                & Scriptures</button>
+            <button onclick="selectBlogCategory('Palmistry & Numerology')" data-cat="Palmistry & Numerology"
+                class="blog-cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-charcoal/15 text-charcoal hover:bg-cream whitespace-nowrap transition-all">Palmistry
+                & Numerology</button>
+        </div>
+
+        <!-- Editorial Article Grid View -->
+        <div id="blog-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Interactive Full Article Reader View (Hidden until an article is clicked) -->
+        <div id="blog-reader-view" class="hidden">
+            <button onclick="closeBlogArticle()"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-royal hover:text-saffron mb-6 transition-colors">
+                <span>← Back to All Vedic Guides</span>
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Sticky Left Table of Contents -->
+                <aside
+                    class="lg:col-span-4 lg:sticky lg:top-28 bg-white rounded-3xl p-6 border border-charcoal/10 shadow-sm space-y-4">
+                    <div class="text-xs font-bold uppercase tracking-widest text-saffron">In This Guide</div>
+                    <ul id="reader-toc" class="space-y-2.5 text-sm text-charcoal/85">
+                        <!-- Populated dynamically -->
+                    </ul>
+                    <div class="pt-4 border-t border-charcoal/10">
+                        <p class="text-xs text-muted mb-3">Need personalized interpretation for your birth chart?</p>
+                        <button onclick="navigateTo('contact')"
+                            class="w-full py-2.5 px-4 rounded-xl bg-royal text-white text-xs font-semibold hover:bg-royalDark transition-colors">
+                            Ask AI or Book a Panditji (Free)
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Main Article Body + FAQ Schema Accordion + Conversion Banner -->
+                <article
+                    class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-10 border border-charcoal/10 shadow-editorial space-y-6">
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                        <span id="reader-category"
+                            class="px-3 py-1 rounded-full bg-saffronLight text-saffron">Category</span>
+                        <span id="reader-readtime" class="text-muted">6 min read</span>
+                        <span class="text-muted">•</span>
+                        <span id="reader-author" class="text-royal">Verified Acharya</span>
+                    </div>
+
+                    <h1 id="reader-title"
+                        class="font-display text-2xl sm:text-4xl font-bold text-charcoal leading-tight">
+                        Article Title
+                    </h1>
+
+                    <div id="reader-content"
+                        class="prose max-w-none text-charcoal/90 leading-relaxed space-y-5 text-base">
+                        <!-- Article sections injected here -->
+                    </div>
+
+                    <!-- FAQ Schema Accordion -->
+                    <div class="pt-6 border-t border-charcoal/10 space-y-4">
+                        <h3 class="font-serif text-xl font-bold text-charcoal">Frequently Asked Questions (Vedic FAQ)
+                        </h3>
+                        <div id="reader-faqs" class="space-y-3">
+                            <!-- FAQ Accordion items injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Conversion Banner -->
+                    <div
+                        class="mt-8 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-royal to-royalDark text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Zero Per-Minute Fees
+                            </div>
+                            <h4 class="font-serif text-lg sm:text-xl font-bold">Have a question about this topic?</h4>
+                            <p class="text-xs sm:text-sm text-white/80">Ask astr0bot AI instantly or schedule a direct
+                                1-on-1 call with a verified Panditji.</p>
+                        </div>
+                        <button onclick="navigateTo('contact')"
+                            class="px-5 py-3 rounded-xl bg-saffron hover:bg-amber-500 text-white text-xs sm:text-sm font-bold whitespace-nowrap shadow-md transition-all">
+                            Ask AI or Book a Panditji →
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: CONTACT US & DIRECT CONSULTATION INQUIRY (/contact)           -->
+    <!-- ===================================================================== -->
+    <section id="page-contact" class="page-section hidden pt-24 sm:pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-12 space-y-3">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-saffronLight text-saffron text-xs font-bold uppercase tracking-wider">
+                <span>🙏</span> Direct Sevā & Consultation Desk
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-charcoal">
+                Connect With Our Acharyas & Team
+            </h1>
+            <p class="text-muted text-base">
+                Whether you wish to book a zero-cost Panditji appointment, inquire about certified Rudraksha &
+                gemstones, or explore partnerships, we respond with warmth and clarity.
+            </p>
+        </div>
+
+        <!-- Two-Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Left Column: Office Details + FAQ Accordion -->
+            <div class="lg:col-span-5 space-y-8">
+                <div class="bg-white rounded-3xl p-7 border border-charcoal/10 shadow-sm space-y-5">
+                    <h2 class="font-serif text-xl font-bold text-charcoal">Registered Sanctuary & Office</h2>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <span
+                                class="w-9 h-9 rounded-xl bg-cream text-saffron flex items-center justify-center shrink-0 font-bold">📍</span>
+                            <div>
+                                <div class="font-bold text-charcoal">Ahmedabad Headquarters</div>
+                                <p class="text-muted">astr0bot Vedic Technologies Pvt. Ltd., SG Highway, Bodakdev,
+                                    Ahmedabad, Gujarat 380054, India</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span
+                                class="w-9 h-9 rounded-xl bg-cream text-royal flex items-center justify-center shrink-0 font-bold">✉️</span>
+                            <div>
+                                <div class="font-bold text-charcoal">Support & Acharya Desk</div>
+                                <p class="text-muted">namaste@astr0bot.in</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span
+                                class="w-9 h-9 rounded-xl bg-cream text-emerald-700 flex items-center justify-center shrink-0 font-bold">🕰️</span>
+                            <div>
+                                <div class="font-bold text-charcoal">Panditji Consultation Hours</div>
+                                <p class="text-muted">Mon – Sun: 7:00 AM – 9:00 PM IST (Brahma Muhurat & Evening slots
+                                    available)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Common Questions FAQ Accordion -->
+                <div class="bg-cream rounded-3xl p-7 border border-saffron/25 space-y-4">
+                    <h3 class="font-serif text-lg font-bold text-charcoal">Common Questions</h3>
+                    <div id="contact-faq-list" class="space-y-2.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Clean Accessible Contact & Panditji Inquiry Form -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-charcoal/10 shadow-editorial">
+                <h2 class="font-serif text-2xl font-bold text-charcoal mb-2">Send an Inquiry or Request a Panditji Slot
+                </h2>
+                <p class="text-sm text-muted mb-6">Zero upfront cost. Zero ₹/minute billing. Our coordinator will
+                    confirm your slot on WhatsApp or Email.</p>
+
+                <form id="contact-inquiry-form" onsubmit="submitContactForm(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="contact-name"
+                                class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Full Name
+                                *</label>
+                            <input id="contact-name" type="text" required placeholder="e.g., Meera Patel"
+                                class="w-full px-4 py-3 rounded-xl bg-alabaster border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-royal" />
+                        </div>
+                        <div>
+                            <label for="contact-phone"
+                                class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Phone /
+                                WhatsApp *</label>
+                            <input id="contact-phone" type="tel" required placeholder="+91 98765 43210"
+                                class="w-full px-4 py-3 rounded-xl bg-alabaster border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-royal" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="contact-topic"
+                            class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Topic of Inquiry
+                            *</label>
+                        <select id="contact-topic"
+                            class="w-full px-4 py-3 rounded-xl bg-alabaster border border-charcoal/15 text-sm font-medium text-charcoal focus:outline-none focus:ring-2 focus:ring-royal">
+                            <option value="Panditji Appointment (Free Consultation)">Panditji Appointment (Zero ₹/min
+                                Consultation)</option>
+                            <option value="General Inquiry">General Inquiry & Early Access</option>
+                            <option value="Astro Store (Certified Gemstones & Rudraksha)">Astro Store (Certified
+                                Gemstones & Rudraksha)</option>
+                            <option value="Partnership / Acharya Onboarding">Partnership / Verified Acharya Onboarding
+                            </option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="contact-message"
+                            class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Your Question or
+                            Preferred Time *</label>
+                        <textarea id="contact-message" rows="4" required
+                            placeholder="Share your birth details (optional) or tell us how our Acharya can guide you..."
+                            class="w-full px-4 py-3 rounded-xl bg-alabaster border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-royal"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-royal hover:bg-royalDark text-white font-bold text-sm shadow-md transition-all active:scale-95">
+                        Submit Inquiry & Request Callback ✦
+                    </button>
+                </form>
+
+                <!-- Interactive Confirmation State -->
+                <div id="contact-confirmation"
+                    class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-2">
+                    <div class="flex items-center gap-2 font-bold text-base text-emerald-800">
+                        <span>✓</span> Pranam! Your Request Has Been Received
+                    </div>
+                    <p id="contact-confirmation-text" class="text-sm leading-relaxed"></p>
+                    <button onclick="resetContactForm()" class="mt-2 text-xs font-bold text-royal underline">
+                        Send another message
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- EDITORIAL FOOTER (SHARED ACROSS ALL PAGES)                            -->
+    <!-- ===================================================================== -->
+    <footer class="bg-cream border-t border-charcoal/10 pt-16 pb-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Sacred Sanskrit Shloka Banner -->
+            <div class="text-center max-w-2xl mx-auto pb-12 mb-12 border-b border-charcoal/10 space-y-2">
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-royal tracking-wide">
+                    “तमसो मा ज्योतिर्गमय”
+                </p>
+                <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-saffron">
+                    Tamaso Ma Jyotirgamaya
+                </p>
+                <p class="text-sm text-muted italic">
+                    “Lead me from darkness to light” — Brihadaranyaka Upanishad (1.3.28)
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+                <!-- Col 1: Brand & Office -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span
+                            class="w-8 h-8 rounded-xl bg-royal text-amber-300 flex items-center justify-center font-serif font-bold">✦</span>
+                        <span class="font-display font-bold text-xl text-charcoal">astr<span
+                                class="text-saffron">0</span>bot</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                        Registered Office: SG Highway, Bodakdev, Ahmedabad, Gujarat 380054, India.
+                    </p>
+                    <p class="text-xs text-charcoal/75 font-medium">
+                        Crafted with reverence for Indian families worldwide.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Navigation -->
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal">Explore Platform</h4>
+                    <ul class="space-y-2 text-sm text-muted">
+                        <li><button onclick="navigateTo('home')" class="hover:text-royal transition-colors">Home
+                                (9-Planet Navagraha)</button></li>
+                        <li><button onclick="navigateTo('philosophy')" class="hover:text-royal transition-colors">Our
+                                Philosophy (Why Free?)</button></li>
+                        <li><button onclick="navigateTo('blogs')" class="hover:text-royal transition-colors">SEO
+                                Knowledge Hub & Blogs</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-royal transition-colors">Contact &
+                                Panditji Booking</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Ethical Astrology Pledge -->
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal">Ethical Astrology Pledge</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-muted">
+                        <li class="flex items-center gap-2"><span class="text-saffron">✓</span> Zero ₹/minute billing
+                            meters</li>
+                        <li class="flex items-center gap-2"><span class="text-saffron">✓</span> Strictly zero
+                            fear-mongering</li>
+                        <li class="flex items-center gap-2"><span class="text-saffron">✓</span> 100% private birth chart
+                            data</li>
+                        <li class="flex items-center gap-2"><span class="text-saffron">✓</span> Lab-certified Astro
+                            Store items</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Community & Socials -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal">Stay Connected</h4>
+                    <p class="text-xs sm:text-sm text-muted">
+                        Daily Shubh Panchang & spiritual reflections on our official channels.
+                    </p>
+                    <div class="flex items-center gap-2.5">
+                        <a href="#early-access-section" onclick="scrollToEarlyAccess()"
+                            class="px-3.5 py-2 rounded-xl bg-white border border-charcoal/10 text-xs font-semibold text-charcoal hover:border-saffron transition-colors">Instagram</a>
+                        <a href="#early-access-section" onclick="scrollToEarlyAccess()"
+                            class="px-3.5 py-2 rounded-xl bg-white border border-charcoal/10 text-xs font-semibold text-charcoal hover:border-saffron transition-colors">YouTube</a>
+                        <a href="#early-access-section" onclick="scrollToEarlyAccess()"
+                            class="px-3.5 py-2 rounded-xl bg-white border border-charcoal/10 text-xs font-semibold text-charcoal hover:border-saffron transition-colors">X
+                            / Twitter</a>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="pt-6 border-t border-charcoal/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+                <p>© 2026 astr0bot Vedic Technologies Pvt. Ltd. All rights reserved.</p>
+                <p>Privacy Policy • Ethical Jyotish Charter • Terms of Sevā</p>
+            </div>
+        </div>
     </footer>
-  </div>
 
-  <script>
-    // Initialize Lucide Icons
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: APPLE-SMOOTH 9-PLANET CHOREOGRAPHY, ROUTING & TOOLS       -->
+    <!-- ===================================================================== -->
+    <script>
+        // -----------------------------------------------------------------------
+        // 1. DATA: THE 9 NAVAGRAHAS & THEIR SPIRITUAL ECOSYSTEM MODULES
+        // -----------------------------------------------------------------------
+        const NAVAGRAHAS = [
+            {
+                index: '01 / 09',
+                shortName: 'Surya',
+                sanskritTag: 'SURYA • THE SOUL & SOVEREIGN',
+                symbol: '☉',
+                title: 'Surya (Sun) — Core Astrology & Kundli',
+                subtitle: 'Instant Vedic Birth Chart & Foundational Life Blueprint',
+                description: 'Generate accurate North & South Indian Vedic Kundlis in seconds. Explore exact planetary degrees, Nakshatra padas, Vimshottari Dasha timelines, and clear, jargon-free life insights.',
+                highlights: ['Instant Lagna & Navamsa', 'Vimshottari Dasha Timelines'],
+                ctaText: 'Explore Free Kundli Guide',
+                ctaTarget: { page: 'blogs', articleId: 'kundli-basics' },
+                colorPrimary: '#F59E0B',
+                colorSecondary: '#B45309',
+                orbitRadiusFactor: 0.16,
+                radius: 22,
+                baseAngle: -0.35
+            },
+            {
+                index: '02 / 09',
+                shortName: 'Chandra',
+                sanskritTag: 'CHANDRA • MIND & INTUITION',
+                symbol: '☽',
+                title: 'Chandra (Moon) — Muhurat, Numerology & Tarot',
+                subtitle: 'Daily Auspicious Timings & Intuitive Reflections',
+                description: 'Align your day with lunar rhythms. Check live Abhijit & Choghadiya Muhurats, discover your personal Chandra Rashi guidance, explore Chaldean Numerology, and draw calm Tarot reflections.',
+                highlights: ['Live Shubh Muhurat Alerts', 'Rashi, Numerology & Tarot'],
+                ctaText: 'Check Today’s Panchang & Rashi',
+                ctaTarget: { page: 'blogs', articleId: 'panchang-guide' },
+                colorPrimary: '#38BDF8',
+                colorSecondary: '#1E3A8A',
+                orbitRadiusFactor: 0.25,
+                radius: 15,
+                baseAngle: 0.55
+            },
+            {
+                index: '03 / 09',
+                shortName: 'Mangal',
+                sanskritTag: 'MANGAL • COURAGE & ACTION',
+                symbol: '♂',
+                title: 'Mangal (Mars) — Instant AI Doubt Resolution & Free Panditji Connect',
+                subtitle: 'Zero Upfront Cost & Zero ₹/Minute Charges',
+                description: 'Ask astr0bot AI quick questions about your Panchang or birth chart anytime, and book direct 1-on-1 appointments with real, verified Panditjis—with zero upfront cost and zero per-minute meters.',
+                highlights: ['24/7 AI Doubt Resolution', 'Direct Panditji Slot (₹0/min)'],
+                ctaText: 'Book Free Panditji Appointment',
+                ctaTarget: { page: 'contact' },
+                colorPrimary: '#EF4444',
+                colorSecondary: '#991B1B',
+                orbitRadiusFactor: 0.34,
+                radius: 16,
+                baseAngle: 1.45
+            },
+            {
+                index: '04 / 09',
+                shortName: 'Budha',
+                sanskritTag: 'BUDHA • INTELLECT & DISCERNMENT',
+                symbol: '☿',
+                title: 'Budha (Mercury) — AI Palmistry & AI Numerology',
+                subtitle: 'Camera Palm Scan & Instant Line Overviews',
+                description: 'Scan your palm right through your phone camera for instant, respectful AI overviews of your Life, Head, Heart, and Fate lines—paired with fast numerological clarity on your name and birth date.',
+                highlights: ['Phone Camera AI Palm Scan', 'Instant Life/Head/Heart Read'],
+                ctaText: 'Read Palmistry & Numerology Guide',
+                ctaTarget: { page: 'blogs', articleId: 'ai-palmistry-guide' },
+                colorPrimary: '#10B981',
+                colorSecondary: '#065F46',
+                orbitRadiusFactor: 0.43,
+                radius: 14,
+                baseAngle: 2.35
+            },
+            {
+                index: '05 / 09',
+                shortName: 'Brihaspati',
+                sanskritTag: 'BRIHASPATI • SACRED WISDOM',
+                symbol: '♃',
+                title: 'Brihaspati (Jupiter) — Scriptures, Blogs, Aartis & Mantras',
+                subtitle: 'Curated Granthalaya & Soothing Daily Devotion',
+                description: 'Immerse yourself in peer-reviewed Vedic articles, Upanishadic summaries, authentic Stotras, and soothing daily Aartis and Mantras designed for peaceful morning and evening sadhana.',
+                highlights: ['Verified Vedic Granthalaya', 'Daily Aartis & Beej Mantras'],
+                ctaText: 'Open Vedic Knowledge Hub',
+                ctaTarget: { page: 'blogs' },
+                colorPrimary: '#D97706',
+                colorSecondary: '#92400E',
+                orbitRadiusFactor: 0.54,
+                radius: 21,
+                baseAngle: 3.25
+            },
+            {
+                index: '06 / 09',
+                shortName: 'Shukra',
+                sanskritTag: 'SHUKRA • HARMONY & UNION',
+                symbol: '♀',
+                title: 'Shukra (Venus) — AI & Human Matchmaking (Gun Milan)',
+                subtitle: 'Ashtakoot Compatibility & Relationship Clarity',
+                description: 'Go beyond superficial scores. Get nuanced AI Ashtakoot Gun Milan overviews alongside compassionate consultations with experienced family astrologers for marriage and relationships.',
+                highlights: ['36-Guna Deep Compatibility', 'Human Acharya Guidance'],
+                ctaText: 'Request Matchmaking Consultation',
+                ctaTarget: { page: 'contact' },
+                colorPrimary: '#EC4899',
+                colorSecondary: '#9D174D',
+                orbitRadiusFactor: 0.64,
+                radius: 16,
+                baseAngle: 4.15
+            },
+            {
+                index: '07 / 09',
+                shortName: 'Shani',
+                sanskritTag: 'SHANI • KARMA & DISCIPLINE',
+                symbol: '♄',
+                title: 'Shani (Saturn) — Business Path & Daily Guidance',
+                subtitle: 'Career Timing, Dharma & Daily Free Questions',
+                description: 'Navigate career pivots, partnerships, and long-term business timing with grounded Vedic transit insights right from your phone—with daily questions answered completely free.',
+                highlights: ['Career & Business Muhurat', 'Daily Questions Free'],
+                ctaText: 'Explore Why astr0bot is Free',
+                ctaTarget: { page: 'philosophy' },
+                colorPrimary: '#1E3A8A',
+                colorSecondary: '#0F172A',
+                orbitRadiusFactor: 0.75,
+                radius: 19,
+                baseAngle: 5.05,
+                hasRing: true
+            },
+            {
+                index: '08 / 09',
+                shortName: 'Rahu',
+                sanskritTag: 'RAHU • NORTH LUNAR NODE',
+                symbol: '☊',
+                title: 'Rahu (North Node) — Certified Astro Store',
+                subtitle: 'Lab-Certified Gemstones, Rudraksha & Yantras',
+                description: 'Authentic, government-lab-certified gemstones, Nepali Rudraksha beads, Vedic-energized Shree Yantras, and pure Pooja samagri delivered transparently to your doorstep.',
+                highlights: ['100% Lab-Certified Gems', 'Energized Rudraksha & Samagri'],
+                ctaText: 'Inquire About Certified Gems',
+                ctaTarget: { page: 'contact' },
+                colorPrimary: '#4F46E5',
+                colorSecondary: '#312E81',
+                orbitRadiusFactor: 0.85,
+                radius: 14,
+                baseAngle: 5.75
+            },
+            {
+                index: '09 / 09',
+                shortName: 'Ketu',
+                sanskritTag: 'KETU • SOUTH LUNAR NODE',
+                symbol: '☋',
+                title: 'Ketu (South Node) — And Much More',
+                subtitle: 'Family Kundlis, Sade Sati Tracker & Festival Calendar',
+                description: 'Manage unlimited family Kundli profiles, monitor Sade Sati & Dhaiya phases calmly, sync the 2026 Hindu Vrat & Festival calendar, and unlock upcoming spiritual ecosystem tools.',
+                highlights: ['Family Kundli Vault', 'Sade Sati & Vrat Tracker'],
+                ctaText: 'Join Early Access Waitlist',
+                ctaTarget: { action: 'earlyAccess' },
+                colorPrimary: '#78716C',
+                colorSecondary: '#292524',
+                orbitRadiusFactor: 0.94,
+                radius: 14,
+                baseAngle: 0.15
+            }
+        ];
 
-    // ---------------------------------------------------------
-    // 1. Multi-Depth Twinkling Galaxy & Nebula Starfield Canvas
-    // ---------------------------------------------------------
-    (function initCosmosCanvas() {
-      const canvas = document.getElementById('cosmos-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+        // -----------------------------------------------------------------------
+        // 2. DATA: SEO KNOWLEDGE HUB ARTICLES & FAQs
+        // -----------------------------------------------------------------------
+        const BLOG_ARTICLES = [
+            {
+                id: 'panchang-guide',
+                category: 'Daily Panchang & Vrat',
+                title: 'How to Read Daily Panchang: Tithi, Nakshatra, Yoga & Abhijit Muhurat Explained',
+                excerpt: 'A calm, practical guide for families to understand the five limbs of the Vedic calendar and choose auspicious daily windows.',
+                readTime: '5 min read',
+                author: 'Acharya Raghavendra Shastri (Varanasi)',
+                sections: [
+                    {
+                        heading: 'What Are the Five Limbs (Pancha-Anga) of Panchang?',
+                        body: 'Panchang literally translates to "five limbs": Tithi (lunar day), Vara (weekday), Nakshatra (lunar mansion), Yoga (luni-solar alignment), and Karana (half-Tithi). Together, they map the qualitative rhythm of time rather than treating every hour mechanically.'
+                    },
+                    {
+                        heading: 'Why Abhijit Muhurat is Universally Auspicious',
+                        body: 'Occurring roughly 24 minutes before and after local solar noon, Abhijit Muhurat is blessed by Lord Vishnu and helps neutralize minor daily planetary doshas—ideal for starting study, signing agreements, or beginning a journey.'
+                    },
+                    {
+                        heading: 'Understanding Rahu Kaal Without Fear',
+                        body: 'Rahu Kaal is simply a 90-minute window each day best reserved for routine work, introspection, or meditation rather than launching brand-new ventures. It is a gentle traffic signal, never a cause for anxiety.'
+                    }
+                ],
+                faqs: [
+                    { q: 'Does Panchang timing change by city?', a: 'Yes. Because Panchang relies on local sunrise and sunset, astr0bot automatically adjusts Tithi and Abhijit Muhurat for your exact city—whether Ahmedabad, Mumbai, Delhi, or New York.' },
+                    { q: 'Is checking daily Panchang free on astr0bot?', a: 'Completely free forever, with zero ads and zero subscription paywalls.' }
+                ]
+            },
+            {
+                id: 'kundli-basics',
+                category: 'Kundli & Grahas',
+                title: 'Understanding Your Janam Kundli: Lagna, Chandra Rashi & Vimshottari Dasha',
+                excerpt: 'Demystifying the 12 Bhavas (houses) of a North Indian diamond chart so you can read your life blueprint with clarity.',
+                readTime: '7 min read',
+                author: 'Pt. Devendra Joshi (Ahmedabad)',
+                sections: [
+                    {
+                        heading: 'Lagna (Ascendant) vs. Chandra Rashi (Moon Sign)',
+                        body: 'Your Lagna is the zodiac sign rising on the eastern horizon at your exact minute of birth—governing your physical vitality and life path. Your Chandra Rashi represents your emotional mind and inner temperament.'
+                    },
+                    {
+                        heading: 'Vimshottari Dasha: The Clock of Karma',
+                        body: 'Unlike static horoscopes, Vedic Jyotish uses the 120-year Vimshottari Dasha system to show which Graha is actively unfolding its lessons during a given decade or year of your life.'
+                    }
+                ],
+                faqs: [
+                    { q: 'What if I do not know my exact birth time?', a: 'You can still generate a Surya Kundli or Chandra Kundli, or consult a verified Panditji on astr0bot for Birth Time Rectification.' },
+                    { q: 'Are malefic planets like Shani or Rahu bad?', a: 'In Vedic philosophy, no Graha is evil. Shani builds endurance and integrity, while Rahu sparks worldly innovation when balanced with mindfulness.' }
+                ]
+            },
+            {
+                id: 'ekadashi-vrat-vidhi',
+                category: 'Daily Panchang & Vrat',
+                title: 'Ekadashi Vrat Vidhi 2026: Spiritual Significance, Fasting Rules & Parana Timing',
+                excerpt: 'Complete guide to observing Shukla and Krishna Paksha Ekadashi with devotion, Sattvic discipline, and proper Parana.',
+                readTime: '6 min read',
+                author: 'Acharya Raghavendra Shastri',
+                sections: [
+                    {
+                        heading: 'Why Ekadashi Falls on the 11th Lunar Day',
+                        body: 'On the 11th Tithi of both waxing and waning lunar cycles, gravitational and subtle pranic tides shift. Fasting or eating light Sattvic foods gives the digestive system rest and sharpens meditative focus.'
+                    },
+                    {
+                        heading: 'Importance of Parana (Breaking the Fast)',
+                        body: 'Concluding the Ekadashi Vrat within the specified Dwadashi Parana window next morning completes the sankalpa. astr0bot sends automatic local alerts for both Ekadashi start and Parana.'
+                    }
+                ],
+                faqs: [
+                    { q: 'Can elders or pregnant women observe Ekadashi without strict fasting?', a: 'Yes! Scriptures explicitly advise Phalahar (fruits, milk, nuts) or simple Sattvic meals with Vishnu Sahasranama chanting for elders and those on medication.' }
+                ]
+            },
+            {
+                id: 'ai-palmistry-guide',
+                category: 'Palmistry & Numerology',
+                title: 'Samudrika Shastra & AI Palmistry: Reading Life, Head & Heart Lines',
+                excerpt: 'How modern computer vision pairs with ancient Indian Samudrika Shastra to offer thoughtful, non-fatalistic hand insights.',
+                readTime: '5 min read',
+                author: 'Dr. Kavita Trivedi (Vedic Researcher)',
+                sections: [
+                    {
+                        heading: 'Lines Change as Your Karma Evolves',
+                        body: 'Unlike static birth charts, palm lines subtly evolve every 6 to 12 months based on your thoughts, habits, and conscious actions—making palmistry a mirror of present momentum.'
+                    },
+                    {
+                        heading: 'The Three Primary Rekhas',
+                        body: 'The Jeevan Rekha (Life Line) reflects vitality and groundedness; the Mastishka Rekha (Head Line) indicates analytical style; and the Hridaya Rekha (Heart Line) reveals emotional expression.'
+                    }
+                ],
+                faqs: [
+                    { q: 'Which hand does astr0bot AI scan?', a: 'We scan both palms—comparing innate potential (non-dominant hand) with active manifestation (dominant hand).' }
+                ]
+            },
+            {
+                id: 'vastu-griha-shanti',
+                category: 'Vastu & Muhurat',
+                title: 'Practical Vastu Shastra for Modern Apartments: North-East, Kitchen & Mandir',
+                excerpt: 'Simple, zero-demolition Vastu principles to invite natural light, airflow, and peaceful energy into urban homes.',
+                readTime: '6 min read',
+                author: 'Pt. Devendra Joshi (Ahmedabad)',
+                sections: [
+                    {
+                        heading: 'Ishanya Kona (North-East): The Zone of Clarity',
+                        body: 'Keep the North-East corner of your home clutter-free, bright, and clean. It is the ideal placement for a small family Mandir, meditation cushion, or study desk.'
+                    },
+                    {
+                        heading: 'Agneya Kona (South-East) & Elemental Balance',
+                        body: 'Aligning the kitchen fire element in the South-East harmonizes morning sunlight and cross-ventilation without expensive structural changes.'
+                    }
+                ],
+                faqs: [
+                    { q: 'Do I need costly Vastu pyramids or structural changes?', a: 'Rarely. Decluttering, proper lighting, natural plants, and elemental placement resolve 90% of apartment imbalances.' }
+                ]
+            },
+            {
+                id: 'gayatri-mahamrityunjaya',
+                category: 'Mantras & Scriptures',
+                title: 'Meaning & Pronunciation of Gayatri Mantra and Maha Mrityunjaya Mantra',
+                excerpt: 'Word-by-word Sanskrit breakdown and calm japa guidelines for daily inner stillness.',
+                readTime: '4 min read',
+                author: 'Acharya Raghavendra Shastri',
+                sections: [
+                    {
+                        heading: 'Gayatri Mantra: Invocation of Solar Intelligence',
+                        body: 'Drawn from Rigveda (3.62.10), the Gayatri Mantra meditates upon the radiant effulgence of Savitur (the spiritual Sun), praying that our intellect (Dhi) be illuminated toward truth.'
+                    },
+                    {
+                        heading: 'Maha Mrityunjaya Mantra: Healing & Fearlessness',
+                        body: 'Dedicated to Tryambaka (Lord Shiva), this sacred verse nurtures resilience, recovery, and freedom from attachment—best chanted 11 or 108 times with a Rudraksha mala.'
+                    }
+                ],
+                faqs: [
+                    { q: 'Can anyone chant the Gayatri Mantra?', a: 'Yes, chanting with sincerity, devotion, and clean intent is open to all seekers.' }
+                ]
+            }
+        ];
 
-      let width = 0;
-      let height = 0;
-      let dpr = 1;
-      let stars = [];
-      let shootingStars = [];
+        const CONTACT_FAQS = [
+            {
+                q: 'Are Panditji consultations truly free of per-minute charges?',
+                a: 'Yes. You never pay ₹/minute meters on astr0bot. You can book a scheduled 1-on-1 guidance slot with a verified Panditji at zero upfront cost.'
+            },
+            {
+                q: 'How does astr0bot sustain itself if AI tools and consultations are free?',
+                a: 'Our core AI tools, Panchang, Kundli, and initial Panditji consultations are free sevā. We sustain our platform through optional, transparent purchases of lab-certified gemstones, Rudraksha, and Pooja samagri in our Astro Store.'
+            },
+            {
+                q: 'When will the iOS and Android apps launch?',
+                a: 'We are currently in closed beta with families in Gujarat and across India. Join the Early Access waitlist on our Home page to receive your priority invite link.'
+            }
+        ];
 
-      const STAR_LAYERS = [
-        {countFactor: 0.00011, sizeMin: 0.45, sizeMax: 0.95, speed: 0.015, alphaMax: 0.45},
-        {countFactor: 0.00006, sizeMin: 0.95, sizeMax: 1.55, speed: 0.032, alphaMax: 0.72},
-        {countFactor: 0.000022, sizeMin: 1.5, sizeMax: 2.3, speed: 0.055, alphaMax: 0.95}
-      ];
+        // -----------------------------------------------------------------------
+        // 3. STATE & RESPONSIVE 9-PLANET SCROLL CHOREOGRAPHY ENGINE
+        // -----------------------------------------------------------------------
+        let activePage = 'home';
+        let currentPlanetIndex = 0;
+        let targetScrollProgress = 0;   // Raw scroll progress [0 .. 8]
+        let smoothScrollProgress = 0;   // Interpolated lerp progress [0 .. 8]
+        let continuousOrbitTime = 0;    // Subtle ambient orbital drift
+        let canvas, ctx;
+        let planetScreenCoords = [];    // Stores {x, y, r, index} for click hit-testing
 
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        buildStars();
-      }
+        // Initialize Application
+        window.addEventListener('DOMContentLoaded', () => {
+            initNavagrahaCanvas();
+            renderDotsContainer();
+            updatePlanetCardUI(0, true);
+            renderBlogGrid('All', '');
+            renderContactFaqs();
 
-      function buildStars() {
-        stars = [];
-        const area = width * height;
-        STAR_LAYERS.forEach((layer, layerIdx) => {
-          const count = Math.max(18, Math.floor(area * layer.countFactor));
-          for (let i = 0; i < count; i++) {
-            const isWarm = Math.random() < 0.24;
-            const isIndigo = !isWarm && Math.random() < 0.22;
-            stars.push({
-              x: Math.random() * width,
-              y: Math.random() * height,
-              r: layer.sizeMin + Math.random() * (layer.sizeMax - layer.sizeMin),
-              speed: layer.speed * (0.7 + Math.random() * 0.6),
-              baseAlpha: 0.2 + Math.random() * (layer.alphaMax - 0.2),
-              twinklePhase: Math.random() * Math.PI * 2,
-              twinkleSpeed: 0.008 + Math.random() * 0.02,
-              color: isWarm ? '253, 230, 138' : isIndigo ? '165, 180, 252' : '248, 250, 252',
-              glow: layerIdx === 2
+            // Start GPU-accelerated requestAnimationFrame render loop
+            requestAnimationFrame(renderLoop);
+        });
+
+        // High-DPI Canvas Setup & Responsive ResizeObserver
+        function initNavagrahaCanvas() {
+            canvas = document.getElementById('navagraha-canvas');
+            const wrapper = document.getElementById('solar-canvas-wrapper');
+            if (!canvas || !wrapper) return;
+            ctx = canvas.getContext('2d');
+            resizeCanvas();
+
+            if ('ResizeObserver' in window) {
+                const ro = new ResizeObserver(() => resizeCanvas());
+                ro.observe(wrapper);
+            } else {
+                window.addEventListener('resize', resizeCanvas);
+            }
+
+            // Interactive Click-to-Jump on any Graha Sphere directly inside Canvas
+            canvas.addEventListener('click', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const clickY = e.clientY - rect.top;
+
+                for (let i = planetScreenCoords.length - 1; i >= 0; i--) {
+                    const p = planetScreenCoords[i];
+                    const dist = Math.hypot(clickX - p.x, clickY - p.y);
+                    if (dist <= p.r + 16) {
+                        jumpToPlanet(p.index);
+                        break;
+                    }
+                }
             });
-          }
-        });
-      }
+        }
 
-      function spawnShootingStar() {
-        if (shootingStars.length > 1 || Math.random() > 0.0045) return;
-        shootingStars.push({
-          x: Math.random() * width * 0.85,
-          y: Math.random() * height * 0.35,
-          len: 90 + Math.random() * 90,
-          vx: 7 + Math.random() * 5,
-          vy: 3.5 + Math.random() * 2.5,
-          life: 0,
-          maxLife: 42
-        });
-      }
+        function resizeCanvas() {
+            if (!canvas) return;
+            const wrapper = document.getElementById('solar-canvas-wrapper');
+            if (!wrapper) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const width = wrapper.clientWidth;
+            const height = wrapper.clientHeight;
+            if (width === 0 || height === 0) return;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
 
-      function drawNebulaBackdrop(time) {
-        const pulse = Math.sin(time * 0.0005) * 0.015;
+        // Track Scroll Position over the Sticky Container
+        window.addEventListener('scroll', () => {
+            if (activePage !== 'home') return;
+            const track = document.getElementById('navagraha-scroll-track');
+            if (!track) return;
 
-        // Subtle Solar-Amber Upper Nebula
-        const g1 = ctx.createRadialGradient(
-          width * 0.5, height * 0.22, 10,
-          width * 0.5, height * 0.22, Math.max(width, height) * 0.52
-        );
-        g1.addColorStop(0, `rgba(251, 191, 36, ${0.065 + pulse})`);
-        g1.addColorStop(0.45, 'rgba(99, 102, 241, 0.025)');
-        g1.addColorStop(1, 'rgba(4, 4, 7, 0)');
-        ctx.fillStyle = g1;
-        ctx.fillRect(0, 0, width, height);
-      }
+            const rect = track.getBoundingClientRect();
+            const scrollableDistance = track.offsetHeight - window.innerHeight;
+            if (scrollableDistance <= 0) return;
 
-      function render(time) {
-        ctx.clearRect(0, 0, width, height);
-        drawNebulaBackdrop(time);
+            const scrolled = -rect.top;
+            const ratio = Math.max(0, Math.min(1, scrolled / scrollableDistance));
+            targetScrollProgress = ratio * (NAVAGRAHAS.length - 1);
 
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          s.y -= s.speed;
-          if (s.y < -4) {
-            s.y = height + 4;
-            s.x = Math.random() * width;
-          }
+            // Update linear progress hairline
+            const progressBar = document.getElementById('scroll-progress-bar');
+            if (progressBar) {
+                const pct = 11.11 + ratio * 88.89;
+                progressBar.style.width = `${pct}%`;
+            }
 
-          s.twinklePhase += s.twinkleSpeed;
-          const twinkle = 0.65 + 0.35 * Math.sin(s.twinklePhase);
-          const alpha = Math.min(1, s.baseAlpha * twinkle);
+            // Hide bottom scroll prompt once user starts scrolling
+            const promptBanner = document.getElementById('scroll-prompt-banner');
+            if (promptBanner) {
+                promptBanner.style.opacity = ratio > 0.04 ? '0' : '1';
+            }
+        }, { passive: true });
 
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(3)})`;
-          ctx.fill();
+        // Apple-Smooth requestAnimationFrame Loop (Zero Jitter Lerp Interpolation)
+        function renderLoop() {
+            if (activePage === 'home' && ctx && canvas) {
+                smoothScrollProgress += (targetScrollProgress - smoothScrollProgress) * 0.1;
+                continuousOrbitTime += 0.0022;
 
-          if (s.glow) {
+                const nearestIdx = Math.round(smoothScrollProgress);
+                if (nearestIdx !== currentPlanetIndex && nearestIdx >= 0 && nearestIdx < NAVAGRAHAS.length) {
+                    currentPlanetIndex = nearestIdx;
+                    updatePlanetCardUI(currentPlanetIndex, false);
+                }
+
+                drawNavagrahaSolarSystem(smoothScrollProgress, continuousOrbitTime);
+            }
+            requestAnimationFrame(renderLoop);
+        }
+
+        // Render Crisp Responsive Solar System / Navagraha Mandal
+        function drawNavagrahaSolarSystem(progress, time) {
+            const wrapper = document.getElementById('solar-canvas-wrapper');
+            const w = wrapper.clientWidth;
+            const h = wrapper.clientHeight;
+            if (w === 0 || h === 0) return;
+            ctx.clearRect(0, 0, w, h);
+
+            const minDim = Math.min(w, h);
+            const isCompact = minDim < 280;
+            const maxRadius = minDim * (isCompact ? 0.43 : 0.45);
+            // Scale sphere sizes proportionally on small viewports so labels never collide
+            const sphereScaleFactor = Math.max(0.56, Math.min(1, minDim / 430));
+
+            const activeIdx = Math.round(progress);
+            const activePlanet = NAVAGRAHAS[activeIdx] || NAVAGRAHAS[0];
+
+            // Subtle camera focus offset: gently glides toward active planet so it stays framed
+            const activeAngle = activePlanet.baseAngle + time * (1 - activeIdx * 0.06) - progress * 0.35;
+            const activeOrbitR = activeIdx === 0 ? 0 : maxRadius * activePlanet.orbitRadiusFactor;
+            const focusShiftX = -Math.cos(activeAngle) * activeOrbitR * 0.25;
+            const focusShiftY = -Math.sin(activeAngle) * activeOrbitR * 0.25;
+
+            const centerX = w * 0.5 + focusShiftX;
+            const centerY = h * 0.5 + focusShiftY;
+
+            // 1. Subtle Sacred Yantra / Compass Crosshairs in Background
+            ctx.save();
+            ctx.strokeStyle = 'rgba(30, 58, 138, 0.07)';
+            ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r * 2.8, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${s.color}, ${(alpha * 0.16).toFixed(3)})`;
-            ctx.fill();
-          }
+            ctx.moveTo(centerX - maxRadius * 1.05, centerY);
+            ctx.lineTo(centerX + maxRadius * 1.05, centerY);
+            ctx.moveTo(centerX, centerY - maxRadius * 1.05);
+            ctx.lineTo(centerX, centerY + maxRadius * 1.05);
+            ctx.stroke();
+            ctx.restore();
+
+            planetScreenCoords = [];
+
+            // 2. Draw Orbital Rings & 9 Celestial Spheres
+            NAVAGRAHAS.forEach((planet, idx) => {
+                const orbitR = idx === 0 ? 0 : maxRadius * planet.orbitRadiusFactor;
+                const distanceFromFocus = Math.abs(progress - idx);
+                const focusWeight = Math.max(0, 1 - distanceFromFocus);
+
+                // Draw Orbital Ring (for planets 02..09)
+                if (idx > 0) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, orbitR, 0, Math.PI * 2);
+                    ctx.strokeStyle = focusWeight > 0.4
+                        ? `rgba(217, 119, 6, ${0.25 + focusWeight * 0.55})`
+                        : 'rgba(26, 26, 26, 0.11)';
+                    ctx.lineWidth = focusWeight > 0.4 ? (isCompact ? 1.5 : 2) : 1;
+                    if (idx >= 7) {
+                        ctx.setLineDash([4, 6]);
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Compute Planet Position
+                const angle = planet.baseAngle + time * (1 - idx * 0.06) - progress * 0.35;
+                const px = centerX + Math.cos(angle) * orbitR;
+                const py = centerY + Math.sin(angle) * orbitR;
+
+                // Smooth Scale Interpolation when focused
+                const focusScale = 1 + focusWeight * (isCompact ? 0.42 : 0.52);
+                const sphereR = planet.radius * sphereScaleFactor * focusScale;
+
+                // Save coordinates for direct click-to-jump
+                planetScreenCoords.push({ x: px, y: py, r: sphereR, index: idx });
+
+                // Saffron-Gold Halo Glow when in focus
+                if (focusWeight > 0.08) {
+                    ctx.save();
+                    const haloGrad = ctx.createRadialGradient(px, py, sphereR * 0.6, px, py, sphereR * 2.4);
+                    haloGrad.addColorStop(0, `rgba(217, 119, 6, ${0.42 * focusWeight})`);
+                    haloGrad.addColorStop(0.6, `rgba(251, 191, 36, ${0.16 * focusWeight})`);
+                    haloGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                    ctx.fillStyle = haloGrad;
+                    ctx.beginPath();
+                    ctx.arc(px, py, sphereR * 2.4, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Crisp Saffron Selection Ring
+                    ctx.beginPath();
+                    ctx.arc(px, py, sphereR + (isCompact ? 3.5 : 5), 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(217, 119, 6, ${0.85 * focusWeight})`;
+                    ctx.lineWidth = isCompact ? 1.4 : 1.8;
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Shani (Saturn) Editorial Ring
+                if (planet.hasRing) {
+                    ctx.save();
+                    ctx.translate(px, py);
+                    ctx.rotate(-0.42);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, sphereR * 1.75, sphereR * 0.52, 0, 0, Math.PI * 2);
+                    ctx.strokeStyle = focusWeight > 0.4 ? '#D97706' : 'rgba(30, 58, 138, 0.45)';
+                    ctx.lineWidth = isCompact ? 1.8 : 2.5;
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Celestial Sphere Gradient Fill
+                ctx.save();
+                const grad = ctx.createRadialGradient(
+                    px - sphereR * 0.3,
+                    py - sphereR * 0.3,
+                    sphereR * 0.15,
+                    px,
+                    py,
+                    sphereR
+                );
+                grad.addColorStop(0, planet.colorPrimary);
+                grad.addColorStop(1, planet.colorSecondary);
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(px, py, sphereR, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Subtle Alabaster Rim
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // Vedic Planetary Glyph inside Sphere
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `600 ${Math.max(9, Math.round(sphereR * 0.85))}px "Lora", serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(planet.symbol, px, py + 0.5);
+                ctx.restore();
+
+                // Planet Name Label (On compact screens, show active & adjacent labels cleanly)
+                if (!isCompact || focusWeight > 0.25) {
+                    ctx.save();
+                    const fontSize = isCompact
+                        ? (focusWeight > 0.5 ? 11 : 9.5)
+                        : (focusWeight > 0.5 ? 13 : 11);
+                    ctx.font = `${focusWeight > 0.5 ? '700' : '500'} ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+                    ctx.fillStyle = focusWeight > 0.5 ? '#1A1A1A' : 'rgba(26, 26, 26, 0.65)';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(planet.shortName, px, py + sphereR + (isCompact ? 11 : 15));
+                    ctx.restore();
+                }
+            });
         }
 
-        spawnShootingStar();
-        for (let i = shootingStars.length - 1; i >= 0; i--) {
-          const st = shootingStars[i];
-          st.x += st.vx;
-          st.y += st.vy;
-          st.life++;
-
-          const progress = st.life / st.maxLife;
-          const alpha = Math.sin(progress * Math.PI) * 0.65;
-
-          const grad = ctx.createLinearGradient(
-            st.x, st.y,
-            st.x - st.vx * (st.len / 8), st.y - st.vy * (st.len / 8)
-          );
-          grad.addColorStop(0, `rgba(253, 230, 138, ${alpha})`);
-          grad.addColorStop(1, 'rgba(253, 230, 138, 0)');
-
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.moveTo(st.x, st.y);
-          ctx.lineTo(st.x - st.vx * (st.len / 8), st.y - st.vy * (st.len / 8));
-          ctx.stroke();
-
-          if (st.life >= st.maxLife) {
-            shootingStars.splice(i, 1);
-          }
+        // -----------------------------------------------------------------------
+        // 4. UPDATE FLOATING SERVICE SHOWCASE CARD & QUICK-JUMP CONTROLS
+        // -----------------------------------------------------------------------
+        function renderDotsContainer() {
+            const container = document.getElementById('card-dots-container');
+            if (!container) return;
+            container.innerHTML = NAVAGRAHAS.map((p, idx) => `
+        <button
+          onclick="jumpToPlanet(${idx})"
+          data-dot-idx="${idx}"
+          aria-label="Jump to ${p.shortName}"
+          class="h-1.5 sm:h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-4 sm:w-6 bg-saffron' : 'w-1.5 sm:w-2 bg-charcoal/20 hover:bg-saffron/50'}"
+        ></button>
+      `).join('');
         }
 
-        requestAnimationFrame(render);
-      }
+        function updatePlanetCardUI(idx, instant) {
+            const planet = NAVAGRAHAS[idx];
+            if (!planet) return;
 
-      window.addEventListener('resize', resize, {passive: true});
-      resize();
-      requestAnimationFrame(render);
-    })();
+            const card = document.getElementById('planet-service-card');
+            if (card && !instant) {
+                card.style.opacity = '0.84';
+                card.style.transform = 'translateY(4px) translateZ(0)';
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0) translateZ(0)';
+                }, 120);
+            }
 
-    // ---------------------------------------------------------
-    // 2. Interactive Liquid Glass Spotlight Tracking on Cards
-    // ---------------------------------------------------------
-    document.querySelectorAll('.glass-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-      });
-    });
+            document.getElementById('card-index-badge').textContent = planet.index;
+            document.getElementById('card-sanskrit-tag').textContent = planet.sanskritTag;
+            document.getElementById('card-title').textContent = planet.title;
+            document.getElementById('card-subtitle').textContent = planet.subtitle;
+            document.getElementById('card-description').textContent = planet.description;
+            document.getElementById('card-cta-text').textContent = planet.ctaText;
 
-    // ---------------------------------------------------------
-    // 3. Static VIP Waitlist Persistence via localStorage
-    // ---------------------------------------------------------
-    (function initWaitlist() {
-      const STORAGE_KEY = 'astr0bot_vip_waitlist_v1';
-      const form = document.getElementById('waitlist-form');
-      const input = document.getElementById('waitlist-input');
-      const confirmedCard = document.getElementById('vip-confirmed');
-      const savedContactEl = document.getElementById('vip-saved-contact');
-      const resetBtn = document.getElementById('vip-reset');
-      const feedbackEl = document.getElementById('waitlist-feedback');
+            const emblem = document.getElementById('card-planet-emblem');
+            emblem.textContent = planet.symbol;
+            emblem.style.background = `linear-gradient(135deg, ${planet.colorPrimary}, ${planet.colorSecondary})`;
 
-      function isValidContact(val) {
-        const trimmed = val.trim();
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-        const phoneDigits = trimmed.replace(/[\s\-()+]/g, '');
-        const phoneRegex = /^\d{7,15}$/;
-        return emailRegex.test(trimmed) || phoneRegex.test(phoneDigits);
-      }
+            const highlightsEl = document.getElementById('card-highlights');
+            highlightsEl.innerHTML = planet.highlights.map(item => `
+        <div class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm text-charcoal/90 bg-alabaster/90 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl border border-charcoal/5 truncate">
+          <span class="text-saffron font-bold shrink-0">✓</span> <span class="truncate">${item}</span>
+        </div>
+      `).join('');
 
-      function showConfirmedState(contact) {
-        form.style.display = 'none';
-        savedContactEl.textContent = `Registered: ${contact}`;
-        confirmedCard.classList.add('is-visible');
-        feedbackEl.textContent = 'We will notify you the moment Astr0Bot opens its celestial doors.';
-        feedbackEl.style.color = '#94A3B8';
-      }
+            // Sync Quick-Jump Dots
+            document.querySelectorAll('[data-dot-idx]').forEach((dot, i) => {
+                if (i === idx) {
+                    dot.className = 'h-1.5 sm:h-2 w-4 sm:w-6 rounded-full bg-saffron transition-all duration-300';
+                } else {
+                    dot.className = 'h-1.5 sm:h-2 w-1.5 sm:w-2 rounded-full bg-charcoal/20 hover:bg-saffron/50 transition-all duration-300';
+                }
+            });
 
-      function showFormState() {
-        confirmedCard.classList.remove('is-visible');
-        form.style.display = 'flex';
-        input.focus();
-      }
-
-      // Check existing registration on load
-      try {
-        const existing = localStorage.getItem(STORAGE_KEY);
-        if (existing) {
-          const parsed = JSON.parse(existing);
-          if (parsed && parsed.contact) {
-            showConfirmedState(parsed.contact);
-          }
-        }
-      } catch (_) { }
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const value = input.value.trim();
-
-        if (!isValidContact(value)) {
-          feedbackEl.textContent = 'Please enter a valid email address or WhatsApp number.';
-          feedbackEl.style.color = '#FBBF24';
-          input.focus();
-          return;
+            // Sync Top Pill Selector & Auto-Center Active Pill on Mobile
+            const strip = document.getElementById('planet-pills-strip');
+            document.querySelectorAll('.planet-pill').forEach((pill, i) => {
+                if (i === idx) {
+                    pill.className = 'planet-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-royal text-white shadow-sm transition-all whitespace-nowrap shrink-0';
+                    if (strip && strip.scrollWidth > strip.clientWidth) {
+                        const targetScrollLeft = pill.offsetLeft - strip.clientWidth / 2 + pill.clientWidth / 2;
+                        strip.scrollTo({ left: targetScrollLeft, behavior: instant ? 'auto' : 'smooth' });
+                    }
+                } else {
+                    pill.className = 'planet-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium text-charcoal/75 hover:bg-cream transition-all whitespace-nowrap shrink-0';
+                }
+            });
         }
 
-        try {
-          localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify({
-              contact: value,
-              joinedAt: new Date().toISOString()
-            })
-          );
-        } catch (_) { }
+        // Smoothly scroll window to exact planet milestone on the scroll track
+        function jumpToPlanet(idx) {
+            if (activePage !== 'home') {
+                navigateTo('home');
+            }
+            const clamped = Math.max(0, Math.min(NAVAGRAHAS.length - 1, idx));
+            const track = document.getElementById('navagraha-scroll-track');
+            if (!track) return;
 
-        showConfirmedState(value);
-      });
+            const scrollableDistance = track.offsetHeight - window.innerHeight;
+            const trackTop = track.offsetTop;
+            const targetY = trackTop + (clamped / (NAVAGRAHAS.length - 1)) * scrollableDistance;
 
-      resetBtn.addEventListener('click', () => {
-        try {
-          const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-          if (existing.contact) input.value = existing.contact;
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (_) { }
-        showFormState();
-      });
-    })();
-  </script>
+            window.scrollTo({
+                top: targetY,
+                behavior: 'smooth'
+            });
+        }
+
+        function stepPlanet(delta) {
+            const next = (currentPlanetIndex + delta + NAVAGRAHAS.length) % NAVAGRAHAS.length;
+            jumpToPlanet(next);
+        }
+
+        function handlePlanetCardAction() {
+            const planet = NAVAGRAHAS[currentPlanetIndex];
+            if (!planet || !planet.ctaTarget) return;
+
+            if (planet.ctaTarget.action === 'earlyAccess') {
+                scrollToEarlyAccess();
+            } else if (planet.ctaTarget.page) {
+                navigateTo(planet.ctaTarget.page);
+                if (planet.ctaTarget.articleId) {
+                    openBlogArticle(planet.ctaTarget.articleId);
+                }
+            }
+        }
+
+        // -----------------------------------------------------------------------
+        // 5. MULTI-PAGE SPA ROUTING & NAVIGATION
+        // -----------------------------------------------------------------------
+        function navigateTo(pageId) {
+            activePage = pageId;
+
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            const targetSection = document.getElementById(`page-${pageId}`);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.nav === pageId) {
+                    link.classList.add('border-saffron', 'text-royal', 'font-semibold');
+                    link.classList.remove('border-transparent');
+                } else {
+                    link.classList.remove('border-saffron', 'text-royal', 'font-semibold');
+                    link.classList.add('border-transparent');
+                }
+            });
+
+            if (pageId === 'blogs') {
+                closeBlogArticle();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pageId === 'home') {
+                setTimeout(resizeCanvas, 50);
+            }
+        }
+
+        function scrollToEarlyAccess() {
+            if (activePage !== 'home') {
+                navigateTo('home');
+            }
+            setTimeout(() => {
+                const el = document.getElementById('early-access-section');
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                    const input = document.getElementById('waitlist-input');
+                    if (input) input.focus({ preventScroll: true });
+                }
+            }, 120);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            menu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        }
+
+        // -----------------------------------------------------------------------
+        // 6. SEO KNOWLEDGE HUB: SEARCH, FILTERS, RASHI WIDGET & ARTICLE READER
+        // -----------------------------------------------------------------------
+        let selectedBlogCategory = 'All';
+
+        function selectBlogCategory(category) {
+            selectedBlogCategory = category;
+            document.querySelectorAll('.blog-cat-pill').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'blog-cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-royal text-white whitespace-nowrap transition-all';
+                } else {
+                    btn.className = 'blog-cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-charcoal/15 text-charcoal hover:bg-cream whitespace-nowrap transition-all';
+                }
+            });
+            filterBlogs();
+        }
+
+        function filterBlogs() {
+            const query = (document.getElementById('blog-search')?.value || '').toLowerCase().trim();
+            renderBlogGrid(selectedBlogCategory, query);
+        }
+
+        function renderBlogGrid(category, query) {
+            const grid = document.getElementById('blog-grid-container');
+            if (!grid) return;
+
+            const filtered = BLOG_ARTICLES.filter(art => {
+                const matchesCat = category === 'All' || art.category === category;
+                const matchesQuery = !query ||
+                    art.title.toLowerCase().includes(query) ||
+                    art.excerpt.toLowerCase().includes(query) ||
+                    art.category.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-charcoal/10">
+            <p class="font-serif text-lg font-bold text-charcoal">No Vedic guides matched "${query}"</p>
+            <p class="text-sm text-muted mt-1">Try clearing your search or selecting "All" topics.</p>
+          </div>
+        `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(art => `
+        <article onclick="openBlogArticle('${art.id}')" class="group cursor-pointer bg-white rounded-3xl p-6 sm:p-7 border border-charcoal/10 hover:border-saffron/50 shadow-sm hover:shadow-editorial transition-all flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="px-3 py-1 rounded-full bg-saffronLight text-saffron font-semibold">${art.category}</span>
+              <span class="text-muted font-medium">${art.readTime}</span>
+            </div>
+            <h2 class="font-serif text-xl font-bold text-charcoal group-hover:text-royal transition-colors leading-snug">
+              ${art.title}
+            </h2>
+            <p class="text-sm text-muted leading-relaxed">
+              ${art.excerpt}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-charcoal/10 flex items-center justify-between text-xs">
+            <span class="font-semibold text-charcoal/80">${art.author}</span>
+            <span class="font-bold text-royal group-hover:translate-x-1 transition-transform">Read Guide →</span>
+          </div>
+        </article>
+      `).join('');
+        }
+
+        function openBlogArticle(articleId) {
+            const art = BLOG_ARTICLES.find(a => a.id === articleId);
+            if (!art) return;
+
+            document.getElementById('blog-grid-container').classList.add('hidden');
+            document.getElementById('blog-category-pills').classList.add('hidden');
+            const reader = document.getElementById('blog-reader-view');
+            reader.classList.remove('hidden');
+
+            document.getElementById('reader-category').textContent = art.category;
+            document.getElementById('reader-readtime').textContent = art.readTime;
+            document.getElementById('reader-author').textContent = art.author;
+            document.getElementById('reader-title').textContent = art.title;
+
+            document.getElementById('reader-toc').innerHTML = art.sections.map((sec, idx) => `
+        <li>
+          <a href="#sec-${idx}" class="hover:text-saffron transition-colors flex items-start gap-2">
+            <span class="text-saffron font-bold">0${idx + 1}.</span>
+            <span>${sec.heading}</span>
+          </a>
+        </li>
+      `).join('');
+
+            document.getElementById('reader-content').innerHTML = art.sections.map((sec, idx) => `
+        <div id="sec-${idx}" class="scroll-mt-32 space-y-2">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">${sec.heading}</h2>
+          <p class="text-charcoal/85 leading-relaxed">${sec.body}</p>
+        </div>
+      `).join('');
+
+            document.getElementById('reader-faqs').innerHTML = art.faqs.map((faq, i) => `
+        <details class="group bg-alabaster rounded-2xl p-4 border border-charcoal/10" ${i === 0 ? 'open' : ''}>
+          <summary class="font-semibold text-sm text-charcoal cursor-pointer list-none flex items-center justify-between">
+            <span>${faq.q}</span>
+            <span class="text-saffron font-bold ml-2">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-muted leading-relaxed">${faq.a}</p>
+        </details>
+      `).join('');
+
+            window.scrollTo({ top: 180, behavior: 'smooth' });
+        }
+
+        function closeBlogArticle() {
+            document.getElementById('blog-reader-view').classList.add('hidden');
+            document.getElementById('blog-grid-container').classList.remove('hidden');
+            document.getElementById('blog-category-pills').classList.remove('hidden');
+        }
+
+        function calculateQuickRashi() {
+            const val = document.getElementById('rashi-syllable-select').value;
+            const box = document.getElementById('rashi-result-box');
+            if (!val) {
+                box.textContent = 'Select a syllable above for instant Rashi insight.';
+                return;
+            }
+            box.innerHTML = `<span class="text-saffron">✦</span> Chandra Rashi: <strong>${val}</strong>`;
+        }
+
+        // -----------------------------------------------------------------------
+        // 7. CONTACT FAQ ACCORDION & INTERACTIVE FORM HANDLERS
+        // -----------------------------------------------------------------------
+        function renderContactFaqs() {
+            const container = document.getElementById('contact-faq-list');
+            if (!container) return;
+            container.innerHTML = CONTACT_FAQS.map((item, idx) => `
+        <details class="bg-white rounded-2xl p-4 border border-charcoal/10" ${idx === 0 ? 'open' : ''}>
+          <summary class="font-semibold text-sm text-charcoal cursor-pointer list-none flex items-center justify-between">
+            <span>${item.q}</span>
+            <span class="text-saffron font-bold ml-2">+</span>
+          </summary>
+          <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">${item.a}</p>
+        </details>
+      `).join('');
+        }
+
+        function submitWaitlist(e) {
+            e.preventDefault();
+            const input = document.getElementById('waitlist-input');
+            const feedback = document.getElementById('waitlist-feedback');
+            const contactVal = input.value.trim();
+            if (!contactVal) return;
+
+            feedback.classList.remove('hidden');
+            feedback.innerHTML = `🙏 <strong>Dhanyavaad!</strong> Priority early-access invite reserved for <strong>${contactVal}</strong>. We will notify you first when iOS & Android builds go live.`;
+            input.value = '';
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const topic = document.getElementById('contact-topic').value;
+
+            document.getElementById('contact-inquiry-form').classList.add('hidden');
+            const conf = document.getElementById('contact-confirmation');
+            conf.classList.remove('hidden');
+            document.getElementById('contact-confirmation-text').innerHTML = `
+        Thank you, <strong>${name}</strong>. Our Ahmedabad Acharya & Sevā coordinator has logged your request under <strong>"${topic}"</strong> and will reach out on <strong>${phone}</strong> within 2 hours (zero ₹/minute fees).
+      `;
+        }
+
+        function resetContactForm() {
+            document.getElementById('contact-inquiry-form').reset();
+            document.getElementById('contact-inquiry-form').classList.remove('hidden');
+            document.getElementById('contact-confirmation').classList.add('hidden');
+        }
+    </script>
 </body>
 
 </html>
